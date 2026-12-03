@@ -92,13 +92,24 @@ export default function DeckCard({
     >
       {/* Project Image */}
       <div className="relative w-full h-[58%] overflow-hidden bg-[#0A0C0E]">
-        <Image
-          src={project.imageSrc}
-          alt={project.title}
-          fill
-          sizes="(max-width: 640px) 100vw, 400px"
-          className="object-cover object-top pointer-events-none"
-        />
+        {project.imageSrc && !project.imageSrc.startsWith("TODO") ? (
+          <Image
+            src={project.imageSrc}
+            alt={project.title}
+            fill
+            sizes="(max-width: 640px) 100vw, 400px"
+            className="object-cover object-top pointer-events-none"
+          />
+        ) : (
+          <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-6 text-center bg-[#0D1014]">
+            <span className="font-sora text-[10px] uppercase tracking-[0.2em] text-[#E8913C]">
+              Case Study
+            </span>
+            <span className="font-syne font-bold text-lg text-[#EDE7DC]">
+              {project.title}
+            </span>
+          </div>
+        )}
         <div className="absolute inset-0 bg-gradient-to-t from-[#101317] via-transparent to-transparent opacity-80" />
       </div>
 

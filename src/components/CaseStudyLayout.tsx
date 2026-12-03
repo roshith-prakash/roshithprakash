@@ -113,15 +113,26 @@ export default function CaseStudyLayout({
 
           {/* Screenshot Container - Full Image Preserved */}
           <div className="relative w-full bg-[#101317]">
-            <Image
-              src={imageSrc}
-              alt={imageAlt || `${title} preview`}
-              width={1860}
-              height={920}
-              sizes="(max-width: 1024px) 100vw, 900px"
-              priority
-              className="w-full h-auto block object-contain"
-            />
+            {imageSrc && !imageSrc.startsWith("TODO") ? (
+              <Image
+                src={imageSrc}
+                alt={imageAlt || `${title} preview`}
+                width={1860}
+                height={920}
+                sizes="(max-width: 1024px) 100vw, 900px"
+                priority
+                className="w-full h-auto block object-contain"
+              />
+            ) : (
+              <div className="w-full aspect-[1860/920] flex flex-col items-center justify-center gap-3 px-6 text-center bg-[#0D1014]">
+                <span className="font-sora text-[10px] uppercase tracking-[0.2em] text-[#E8913C]">
+                  Preview Pending
+                </span>
+                <p className="font-syne font-bold text-xl sm:text-2xl text-[#EDE7DC]">
+                  {title}
+                </p>
+              </div>
+            )}
           </div>
         </div>
       </section>

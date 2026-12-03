@@ -51,8 +51,8 @@ export default function ProjectDeck() {
           </h2>
 
           <p className="font-sora text-sm md:text-base text-[#9EA5A8] leading-relaxed">
-            Nine things built in public, shipped on Vercel. Swipe or use the arrow
-            controls to flip through the sleeve stack.
+            Eleven things built in public, from web apps to ML systems. Swipe or
+            use the arrow controls to flip through the sleeve stack.
           </p>
 
           <div className="flex flex-wrap gap-4 pt-4">

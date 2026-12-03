@@ -28,6 +28,81 @@ export interface CaseStudyData {
 
 export const caseStudies: CaseStudyData[] = [
   {
+    slug: "f1-sis",
+    title: "F1-SIS",
+    oneLiner:
+      "An autonomous real-time RL based Formula 1 strategy engine that outperformed Red Bull Racing's actual pit wall by +108 seconds and 4 net victories across the entire 2025 F1 season.",
+    techChipText: "Python · PyTorch · XGBoost · Next.js",
+    siteLink: "https://github.com/roshith-prakash/F1-SIS-Capstone-Project",
+    imageSrc: "https://res.cloudinary.com/dvwdsxirc/image/upload/v1795857919/Screenshot_2026-11-28_145442_yhv7pe.png",
+    imageAlt: "F1-SIS real-time pit wall strategy dashboard",
+    overview: [
+      "F1-SIS is a full-stack autonomous race strategy platform that processes Formula 1 telemetry lap-by-lap under strict zero-future-leakage constraints. Rather than producing retrospective analytics, it functions as a live AI race engineer: ingesting sector timings, tyre states, and multi-car gap data, then issuing immediate pit-wall commands (STAY_OUT or BOX THIS LAP FOR <COMPOUND>) backed by 150 Monte Carlo stochastic rollouts and a trained Dueling Double-DQN policy.",
+      "Validated across all 19 finished dry Grands Prix of the 2025 FIA Formula 1 World Championship for Max Verstappen — achieving a cumulative net strategic advantage of +108.79 seconds, 12 race wins versus Red Bull's actual 8, and 100% neural decision execution across 1,145 lap decisions with zero heuristic fallbacks.",
+    ],
+    note: "Final-year capstone project — MPSTME, SVKM's NMIMS University.",
+    features: [
+      "Lap-by-lap real-time strategy evaluation: a 7-model ML ensemble (XGBoost lap time regressor with R²=0.9995, semi-empirical tyre degradation, 8 calibrated Safety Car/VSC classifiers, opponent pit-probability model, overtake difficulty model, and a 2-component GMM pit stop model) feeds into 150 Monte Carlo rollouts per candidate strategy.",
+      "Candidate-conditioned Dueling Double-DQN decision engine (22,594 parameters) selects from dynamically generated FIA-compliant 1/2/3-stop strategy candidates conditioned on 9-dimensional consequence vectors; executes full forward inference in <1.5 ms.",
+      "Live Bayesian opponent modeling: calibrated XGBoost (Isotonic/Platt) estimates P(PIT) for all 19 competitors per lap, with an online Bayesian updater conditioned on pace-residual anomalies — projecting rival pit re-entry coordinates to within 0.80 s.",
+      "Undercut/overcut calculus: combines fresh-tyre pace delta, tyre degradation adapter, pitstop duration model, and opponent pit probability to compute undercut viability via a sigmoid margin equation.",
+      "Contrastive explainability layer: every recommendation includes quantified counterfactual deltas (position delta, robustness delta, tyre risk delta, neural Q-value regret ΔQ) synthesized into plain-English pit-wall directives streamed over WebSockets.",
+      "Real-time Next.js pit wall dashboard with WebSocket telemetry streaming, Race Tower, Timing Strip, SC Risk Gauge, Strategy Timeline, and an interactive sandbox for lap-by-lap historical replay.",
+    ],
+    techStack: [
+      { name: "Python 3.10+", category: "Language" },
+      { name: "TypeScript", category: "Language" },
+      { name: "PyTorch", category: "AI/ML" },
+      { name: "XGBoost", category: "AI/ML" },
+      { name: "scikit-learn", category: "AI/ML" },
+      { name: "Gymnasium", category: "AI/ML" },
+      { name: "FastF1", category: "Data" },
+      { name: "NumPy / pandas", category: "Data" },
+      { name: "FastAPI", category: "Framework" },
+      { name: "WebSockets", category: "Framework" },
+      { name: "Pydantic v2", category: "Framework" },
+      { name: "Next.js 14", category: "Framework" },
+      { name: "Zustand", category: "Framework" },
+      { name: "Recharts", category: "Framework" },
+      { name: "joblib", category: "Infra/Deploy" },
+      { name: "pytest", category: "Testing" },
+    ],
+    extraSections: [
+      {
+        title: "ML Model Architecture",
+        items: [
+          "Universal Lap Time Regressor — XGBoost (hist), 13 features, R²=0.9995 training / 0.9503 on 20,174 unseen 2025 laps. Dynamic Team Pace Tracker (EMA, α=0.20) corrects for in-season constructor development drift.",
+          "Tyre Degradation — Semi-empirical: Base_compound + Rate·t·μ_circuit + 0.035·max(0, t−t_nominal)^1.6. Calibrated on 101,290 laps across 92 races. SC/VSC thermal recovery: 25%/40% wear rate suppression.",
+          "Safety Car Hazard — 8 calibrated XGBoost classifiers (h ∈ {1,3,5,10} laps × SC/VSC). Cost-sensitive reweighting (scale_pos_weight≈27.5) + Isotonic/Platt calibration. ROC-AUC 0.842 at h=5, PR-AUC 0.461 (11× above random).",
+          "Opponent Behavior — Isotonic-calibrated XGBoost + online Bayesian updater: logit(P_post) = logit(P_ML) + λ·logit(L(ε_t, Δ_stint)). ROC-AUC 0.887 (1-lap), 0.914 (3-lap). Re-entry error <0.80 s.",
+          "Overtake Difficulty — XGBoost classifier (20 features, ground-effect 2022+ era) + Isotonic calibration + circuit resistance index (Monaco 0.95 → Monza 0.30). DRS-train dampening: ×0.35 multiplier.",
+          "Pit Stop Duration — 2-component GMM: 92.1% clean (μ=2.4s, σ=0.25s), 7.9% botched (μ=4.5s, σ=1.80s). Hierarchical priors: 25-circuit transit baselines (22.3s Austria → 29.7s Silverstone) + 10-team crew offsets.",
+        ],
+      },
+      {
+        title: "RL Decision Engine",
+        items: [
+          "MDP formulation: state space S ∈ ℝ²² (race progress, tyre state, gaps, caution flags, circuit resistance, weather risk); action space = index into K dynamically generated FIA-compliant candidate strategies.",
+          "Reward shaping: terminal FIA points (P1=25…P10=1), dense position shaping (+0.10×(20−pos)/lap), tyre cliff penalty (−0.25×max(0, age−t_nominal)), undercut bonus (+1.5), dirty-air penalty (−0.30/lap in <0.8 s wake), DQ penalty (−50.0 for FIA Art. 30.5.m violation).",
+          "4-stage curriculum: (1) single-car tyre pacing → (2) pit window execution → (3) SC/traffic exploitation → (4) full 20-car grid with reactive opponent personalities (aggressive / balanced / conservative).",
+          "Prioritized Experience Replay (α=0.60, β annealed 0.40→1.00), Double-DQN target network sync every 500 steps, Huber loss, γ=0.98.",
+          "Race-to-flag payback filter: discretionary green-flag pit blocked if <16 laps remaining (22 s transit ÷ ~1.4 s/lap pace delta = ~16-lap break-even).",
+        ],
+      },
+      {
+        title: "2025 Season Counterfactual Validation",
+        items: [
+          "19 finished dry Grands Prix evaluated for Max Verstappen under strict zero-future-leakage conditions.",
+          "+108.79 s cumulative net strategic advantage over actual Red Bull Racing pit-wall decisions.",
+          "12 wins (AI) vs 8 wins (actual) — net +4 victories: Canada, China, Netherlands, Saudi Arabia.",
+          "89.5% of races faster (17/19). Average finishing position: P2.42 vs actual P2.63.",
+          "Average pit stops: 1.21 (AI) vs 1.63 (actual) — eliminated redundant stops.",
+          "1,145 total lap decisions — 100% neural, 0 heuristic fallbacks.",
+        ],
+      },
+    ],
+  },
+  {
     slug: "gridmanager",
     title: "Grid Manager",
     oneLiner:

@@ -1,5 +1,13 @@
 export const projects = [
   {
+    title: "F1-SIS",
+    description:
+      "An autonomous real-time RL strategy engine that outperformed Red Bull Racing's actual pit wall by +108 seconds and 4 net victories across the 2025 F1 season.",
+    imageSrc: "https://res.cloudinary.com/dvwdsxirc/image/upload/v1795857919/Screenshot_2026-11-28_145442_yhv7pe.png",
+    navigateTo: "/projects/f1-sis",
+    siteLink: "https://github.com/roshith-prakash/F1-SIS-Capstone-Project",
+  },
+  {
     title: "Grid Manager",
     description:
       "Grid Manager is a fantasy F1 app which allows you to compete by creating your fantasy F1 teams.",
