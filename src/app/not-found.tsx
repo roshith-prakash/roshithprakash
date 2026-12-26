@@ -53,13 +53,13 @@ export default function NotFound() {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-6">
             <Link
               href="/"
-              className="px-6 py-2.5 rounded-full font-sora text-xs uppercase tracking-[0.13em] border border-[#E8913C] text-[#E8913C] hover:border-[#EDE7DC] hover:text-[#EDE7DC] bg-transparent transition-colors inline-flex items-center"
+              className="px-6 py-2.5 rounded-full font-sora text-xs uppercase tracking-[0.13em] border border-[#E8913C] text-[#E8913C] bg-transparent hover:bg-[rgba(232,145,60,0.12)] transition-colors inline-flex items-center"
             >
               Go Home
             </Link>
             <Link
               href="/projects"
-              className="px-6 py-2.5 rounded-full font-sora text-xs uppercase tracking-[0.13em] border border-[rgba(237,231,220,0.13)] text-[#EDE7DC] hover:border-[#E8913C] hover:text-[#E8913C] transition-all inline-flex items-center"
+              className="px-6 py-2.5 rounded-full font-sora text-xs uppercase tracking-[0.13em] border border-[rgba(237,231,220,0.16)] text-[#EDE7DC] hover:border-[#E8913C] hover:text-[#E8913C] transition-colors inline-flex items-center"
             >
               View Projects
             </Link>

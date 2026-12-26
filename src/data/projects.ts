@@ -1,4 +1,41 @@
-export const projects = [
+export type ProjectCategory = "All" | "AI / ML" | "Full Stack" | "F1" | "Tools";
+
+export interface ProjectItem {
+  title: string;
+  description: string;
+  imageSrc: string;
+  navigateTo?: string;
+  siteLink?: string;
+  categories: Exclude<ProjectCategory, "All">[];
+}
+
+export function getExternalLinkLabel(
+  url: string,
+  variant: "short" | "full" = "short"
+): string {
+  try {
+    const host = new URL(url).hostname.replace(/^www\./, "");
+    if (host === "github.com") {
+      return variant === "full" ? "View Source on GitHub" : "Source Code";
+    }
+    if (host === "npmjs.com") {
+      return variant === "full" ? "View on npm" : "npm Package";
+    }
+  } catch {
+    // fall through
+  }
+  return variant === "full" ? "Visit Live Site" : "Live Site";
+}
+
+export function isRepoUrl(url: string): boolean {
+  try {
+    return new URL(url).hostname.replace(/^www\./, "") === "github.com";
+  } catch {
+    return false;
+  }
+}
+
+export const projects: ProjectItem[] = [
   {
     title: "F1-SIS",
     description:
@@ -6,6 +43,7 @@ export const projects = [
     imageSrc: "https://res.cloudinary.com/dvwdsxirc/image/upload/v1795857919/Screenshot_2026-11-28_145442_yhv7pe.png",
     navigateTo: "/projects/f1-sis",
     siteLink: "https://github.com/roshith-prakash/F1-SIS-Capstone-Project",
+    categories: ["AI / ML", "F1"],
   },
   {
     title: "Grid Manager",
@@ -15,6 +53,7 @@ export const projects = [
       "https://res.cloudinary.com/do8rpl9l4/image/upload/v1744109729/Screenshot_2025-04-03_140349_c6fhp0.png",
     navigateTo: "/projects/gridmanager",
     siteLink: "https://grid-manager.vercel.app/",
+    categories: ["Full Stack", "F1"],
   },
   {
     title: "The Thought Journal",
@@ -24,6 +63,7 @@ export const projects = [
       "https://res.cloudinary.com/do8rpl9l4/image/upload/v1718722273/thoughtjournal_llrbq9.png",
     navigateTo: "/projects/thoughtjournal",
     siteLink: "https://thethoughtjournal.vercel.app/",
+    categories: ["Full Stack"],
   },
   {
     title: "Quizzer AI",
@@ -33,6 +73,7 @@ export const projects = [
       "https://res.cloudinary.com/dvwdsxirc/image/upload/v1746777494/Screenshot_2025-05-09_132802_njmtrk.png",
     navigateTo: "/projects/quizzer",
     siteLink: "https://quizzer-ai.vercel.app/",
+    categories: ["AI / ML", "Full Stack"],
   },
   {
     title: "GridBox F1",
@@ -42,6 +83,7 @@ export const projects = [
       "https://res.cloudinary.com/dvwdsxirc/image/upload/v1746777404/Screenshot_2025-05-09_132500_wp4c1u.png",
     navigateTo: "/projects/gridbox",
     siteLink: "https://gridbox-f1.vercel.app/",
+    categories: ["F1", "Full Stack"],
   },
   {
     title: "Re-use-it!",
@@ -51,6 +93,7 @@ export const projects = [
       "https://res.cloudinary.com/do8rpl9l4/image/upload/v1738659332/Screenshot_2025-02-04_142440_ci5q29.png",
     navigateTo: "/projects/re-use-it",
     siteLink: "https://re-use-it.vercel.app/",
+    categories: ["Tools"],
   },
   {
     title: "Re-use-it! CLI",
@@ -59,6 +102,7 @@ export const projects = [
     imageSrc:
       "https://res.cloudinary.com/do8rpl9l4/image/upload/v1739191832/cli_vkltcw.png",
     siteLink: "https://www.npmjs.com/package/reuseit",
+    categories: ["Tools"],
   },
   {
     title: "SmartSlide AI",
@@ -68,6 +112,7 @@ export const projects = [
       "https://res.cloudinary.com/do8rpl9l4/image/upload/v1729526872/smartslide_m5mgwt.png",
     navigateTo: "/projects/smartslide",
     siteLink: "https://smartslide-ai.vercel.app/",
+    categories: ["AI / ML", "Full Stack"],
   },
   {
     title: "SmartPower",
@@ -76,6 +121,7 @@ export const projects = [
     imageSrc:
       "https://res.cloudinary.com/do8rpl9l4/image/upload/v1711627110/portfolio/smartpower.png",
     navigateTo: "/projects/smartpower",
+    categories: ["Full Stack"],
   },
   {
     title: "Clarivis",
@@ -85,6 +131,7 @@ export const projects = [
       "https://res.cloudinary.com/dvwdsxirc/image/upload/v1744815122/Screenshot_2025-04-16_201957_damyjf.png",
     navigateTo: "/projects/clarivis",
     siteLink: "https://clarivis.vercel.app/",
+    categories: ["Full Stack"],
   },
   {
     title: "Music Player",
@@ -93,5 +140,6 @@ export const projects = [
       "https://res.cloudinary.com/do8rpl9l4/image/upload/v1737356962/musicplayer_bnr4vg.png",
     navigateTo: "/projects/musicplayer",
     siteLink: "https://music-player-rp.vercel.app/",
+    categories: ["Full Stack"],
   },
 ];

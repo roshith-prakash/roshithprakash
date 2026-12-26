@@ -1,20 +1,26 @@
 "use client";
 
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import PortalNav from "@/components/PortalNav";
 import CloseFold from "@/components/portal/CloseFold";
-import { projects } from "@/data/projects";
+import {
+  getExternalLinkLabel,
+  projects,
+  type ProjectCategory,
+  type ProjectItem,
+} from "@/data/projects";
 import { useReveal } from "@/hooks/useReveal";
 
-interface ProjectItem {
-  title: string;
-  description: string;
-  imageSrc: string;
-  navigateTo?: string;
-  siteLink?: string;
-}
+const CATEGORIES: ProjectCategory[] = [
+  "All",
+  "AI / ML",
+  "Full Stack",
+  "F1",
+  "Tools",
+];
 
 function ProjectCard({
   project,
@@ -23,48 +29,97 @@ function ProjectCard({
   project: ProjectItem;
   index: number;
 }) {
-  const { ref, revealed } = useReveal(0.08);
+  const { ref, revealed } = useReveal();
+  const primaryHref = project.navigateTo || project.siteLink;
+  const isExternalPrimary = !project.navigateTo && !!project.siteLink;
+
+  const ImageInner = (
+    <div className="relative w-full aspect-video overflow-hidden bg-[#0A0C0E]">
+      {project.imageSrc && !project.imageSrc.startsWith("TODO") ? (
+        <Image
+          src={project.imageSrc}
+          alt={`Screenshot of ${project.title}`}
+          fill
+          sizes="(max-width: 768px) 100vw, 480px"
+          className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
+        />
+      ) : (
+        <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-6 text-center bg-[#0D1014]">
+          <span className="font-sora text-[10px] uppercase tracking-[0.2em] text-[#E8913C]">
+            Preview Pending
+          </span>
+          <span className="font-syne font-bold text-lg text-[#EDE7DC]">
+            {project.title}
+          </span>
+        </div>
+      )}
+      <div className="absolute inset-0 bg-gradient-to-t from-[#101317] via-transparent to-transparent opacity-60 pointer-events-none" />
+    </div>
+  );
 
   return (
     <article
       ref={ref}
-      className={`rounded-2xl overflow-hidden flex flex-col justify-between border border-[rgba(237,231,220,0.13)] hover:border-[#E8913C] transition-all duration-300 will-reveal ${
+      className={`group rounded-2xl overflow-hidden flex flex-col justify-between border border-[rgba(237,231,220,0.13)] hover:border-[#E8913C] transition-all duration-300 will-reveal ${
         revealed ? "revealed" : ""
       }`}
       style={{
         backgroundColor: "var(--ground-2)",
-        transitionDelay: `${(index % 2) * 120}ms`,
+        transitionDelay: `${(index % 2) * 80}ms`,
         boxShadow: "0 18px 40px rgba(0,0,0,0.45)",
       }}
     >
-      {/* 16:9 screenshot image */}
-      <div className="relative w-full aspect-video overflow-hidden bg-[#0A0C0E]">
-        {project.imageSrc && !project.imageSrc.startsWith("TODO") ? (
-          <Image
-            src={project.imageSrc}
-            alt={`Screenshot of ${project.title}`}
-            fill
-            sizes="(max-width: 768px) 100vw, 480px"
-            className="object-cover object-top transition-transform duration-500 hover:scale-105"
-          />
+      {/* 16:9 clickable screenshot image */}
+      {primaryHref ? (
+        isExternalPrimary ? (
+          <a
+            href={primaryHref}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Open ${project.title}`}
+            className="block"
+          >
+            {ImageInner}
+          </a>
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-6 text-center bg-[#0D1014]">
-            <span className="font-sora text-[10px] uppercase tracking-[0.2em] text-[#E8913C]">
-              Preview Pending
-            </span>
-            <span className="font-syne font-bold text-lg text-[#EDE7DC]">
-              {project.title}
-            </span>
-          </div>
-        )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#101317] via-transparent to-transparent opacity-60 pointer-events-none" />
-      </div>
+          <Link
+            href={primaryHref}
+            aria-label={`View ${project.title} case study`}
+            className="block"
+          >
+            {ImageInner}
+          </Link>
+        )
+      ) : (
+        ImageInner
+      )}
 
       {/* Card body */}
       <div className="p-6 sm:p-8 flex flex-col flex-grow justify-between gap-6">
         <div className="space-y-3">
-          <h2 className="font-syne font-bold text-xl sm:text-2xl text-[#EDE7DC]">
-            {project.title}
+          <div className="flex flex-wrap gap-2">
+            {project.categories.map((cat) => (
+              <span
+                key={cat}
+                className="font-sora text-[10px] uppercase tracking-[0.13em] text-[#858C91]"
+              >
+                {cat}
+              </span>
+            ))}
+          </div>
+
+          <h2 className="font-syne font-bold text-xl sm:text-2xl text-[#EDE7DC] group-hover:text-[#E8913C] transition-colors">
+            {primaryHref ? (
+              isExternalPrimary ? (
+                <a href={primaryHref} target="_blank" rel="noreferrer">
+                  {project.title}
+                </a>
+              ) : (
+                <Link href={primaryHref}>{project.title}</Link>
+              )
+            ) : (
+              project.title
+            )}
           </h2>
           <p className="font-sora text-sm text-[#9EA5A8] line-clamp-2 leading-relaxed">
             {project.description}
@@ -82,7 +137,7 @@ function ProjectCard({
                 Case Study <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             ) : (
-              <span className="font-sora text-xs uppercase tracking-[0.13em] text-[#6C7378]">
+              <span className="font-sora text-xs uppercase tracking-[0.13em] text-[#858C91]">
                 CLI Package
               </span>
             )}
@@ -94,9 +149,10 @@ function ProjectCard({
                 href={project.siteLink}
                 target="_blank"
                 rel="noreferrer"
-                className="font-sora text-xs uppercase tracking-[0.13em] text-[#2E6B72] hover:text-[#42959e] flex items-center gap-1.5 hover:underline transition-colors"
+                className="font-sora text-xs uppercase tracking-[0.13em] text-[#42959E] hover:text-[#4AA3AD] flex items-center gap-1.5 hover:underline transition-colors"
               >
-                Live Site <ArrowUpRight className="w-3.5 h-3.5" />
+                {getExternalLinkLabel(project.siteLink, "short")}{" "}
+                <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
             )}
           </div>
@@ -107,7 +163,13 @@ function ProjectCard({
 }
 
 export default function ProjectsContent() {
-  const heroReveal = useReveal(0.1);
+  const heroReveal = useReveal();
+  const [activeCategory, setActiveCategory] = useState<ProjectCategory>("All");
+
+  const filteredProjects =
+    activeCategory === "All"
+      ? projects
+      : projects.filter((p) => p.categories.includes(activeCategory));
 
   return (
     <div
@@ -119,21 +181,21 @@ export default function ProjectsContent() {
     >
       <PortalNav />
 
-      {/* Hero Strip (55–70vh) */}
+      {/* Compact Hero Header */}
       <header
         ref={heroReveal.ref}
-        className={`min-h-[60vh] max-h-[70vh] flex flex-col justify-end px-6 md:px-16 lg:px-24 pb-14 pt-28 border-b border-[rgba(237,231,220,0.13)] will-reveal ${
+        className={`flex flex-col justify-end px-6 md:px-16 lg:px-24 pb-12 md:pb-16 pt-32 md:pt-40 border-b border-[rgba(237,231,220,0.13)] will-reveal ${
           heroReveal.revealed ? "revealed" : ""
         }`}
       >
         <div className="max-w-5xl mx-auto w-full">
-          <p className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[#6C7378] flex items-center gap-2 mb-4">
+          <p className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[#858C91] flex items-center gap-2 mb-4">
             <span className="w-4 h-[1px] bg-[#E8913C]" />
             Work
           </p>
           <h1
             className="font-syne font-extrabold text-[#EDE7DC] tracking-[-0.03em] leading-[1.05] mb-4"
-            style={{ fontSize: "clamp(2.75rem, 6.5vw, 5.5rem)" }}
+            style={{ fontSize: "clamp(2.5rem, 6vw, 5rem)" }}
           >
             Projects<span style={{ color: "var(--amber)" }}>.</span>
           </h1>
@@ -146,9 +208,44 @@ export default function ProjectsContent() {
       </header>
 
       {/* Main Grid Section */}
-      <main className="max-w-5xl mx-auto px-6 md:px-16 lg:px-24 py-20">
+      <main className="max-w-5xl mx-auto px-6 md:px-16 lg:px-24 py-12 md:py-16">
+        {/* Filter Pills */}
+        <div
+          className="flex flex-wrap items-center gap-2.5 mb-10"
+          role="group"
+          aria-label="Filter projects by category"
+        >
+          {CATEGORIES.map((category) => {
+            const isActive = category === activeCategory;
+            const count =
+              category === "All"
+                ? projects.length
+                : projects.filter((p) => p.categories.includes(category))
+                    .length;
+
+            return (
+              <button
+                key={category}
+                type="button"
+                aria-pressed={isActive}
+                onClick={() => setActiveCategory(category)}
+                className={`px-4 py-2 rounded-full font-sora text-[11px] uppercase tracking-[0.13em] border transition-colors inline-flex items-center gap-2 ${
+                  isActive
+                    ? "border-[#E8913C] text-[#E8913C] bg-[rgba(232,145,60,0.12)]"
+                    : "border-[rgba(237,231,220,0.14)] text-[#9EA5A8] hover:border-[#EDE7DC] hover:text-[#EDE7DC] bg-transparent"
+                }`}
+              >
+                <span>{category}</span>
+                <span className="text-[10px] opacity-75 tabular-nums">
+                  {count}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-          {projects.map((project, index) => (
+          {filteredProjects.map((project, index) => (
             <ProjectCard
               key={project.title}
               project={project}

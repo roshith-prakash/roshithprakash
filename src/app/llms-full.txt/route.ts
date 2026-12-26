@@ -20,11 +20,11 @@ export function GET() {
         .join("\n");
       const extrasText = cs.extraSections
         ? cs.extraSections
-            .map(
-              (sec) =>
-                `#### ${sec.title}\n${sec.items.map((item) => `- ${item}`).join("\n")}`
-            )
-            .join("\n\n")
+          .map(
+            (sec) =>
+              `#### ${sec.title}\n${sec.items.map((item) => `- ${item}`).join("\n")}`
+          )
+          .join("\n\n")
         : "";
 
       return `### ${cs.title}
@@ -78,7 +78,7 @@ Hi, I am an avid learner and full stack developer who uses the MERN Stack to dev
 
 ## Education
 
-- **MCA (Master of Computer Applications)** — NMIMS MPSTME, Mumbai (2025 – 2027 · Ongoing) · CGPA 9.80
+- **MCA (Master of Computer Applications)** — NMIMS MPSTME, Mumbai (2025 – 2027 · Ongoing) · CGPA 9.67
 - **BSc. (I.T.)** — Bhavans College, Mumbai (2020 – 2023) · CGPA 9.78
 - **HSC Science (I.T.)** — Bhavans College, Mumbai (2018 – 2020) · 77.78%
 - **SSC** — Marol Education Academy's High School (2018) · 92.20%

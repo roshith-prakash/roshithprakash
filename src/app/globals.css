@@ -7,15 +7,29 @@
   --ground-2: #101317;
   --ink: #EDE7DC;
   --ink-2: #9EA5A8;
-  --muted: #6C7378;
+  --muted: #858C91;
   --amber: #E8913C;
   --teal: #2E6B72;
+  --teal-text: #42959E;
   --hair: rgba(237, 231, 220, 0.13);
 }
 
 html {
   background-color: var(--ground);
   color: var(--ink);
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+:focus-visible {
+  outline: 2px solid var(--amber);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 /* Portal animations and reveal utility classes */
@@ -38,19 +52,4 @@ html {
     transform: none !important;
     transition: none !important;
   }
-}
-
-/* ------------------------------------------------------------------------------------ */
-
-@keyframes slide {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(calc(-50% - 1rem));
-  }
-}
-
-.logos-slide {
-  animation: 30s slide infinite linear;
 }

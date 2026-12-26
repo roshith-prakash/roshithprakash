@@ -5,7 +5,7 @@ import { useScrollProgress } from "@/hooks/useScrollProgress";
 import heroBg from "@/assets/hero-bg.jpg";
 
 export default function PortalHero() {
-  const { progress } = useScrollProgress(1.5);
+  const { progress, reducedMotion } = useScrollProgress(1.5);
 
   // Panel translation: travel outward from 0 to over 55vw
   const leftPanelX = progress * -55; // vw
@@ -42,11 +42,11 @@ export default function PortalHero() {
     <section
       id="hero-scroll-root"
       className="relative w-full"
-      style={{ height: "250vh" }}
+      style={{ height: reducedMotion ? "100svh" : "250vh" }}
     >
       <div
         id="hero-stage"
-        className="sticky top-0 w-full h-screen overflow-hidden"
+        className="sticky top-0 w-full h-[100dvh] overflow-hidden"
         style={{ isolation: "isolate" }}
       >
         {/* Layer 1: Full-bleed image with black transparent filter */}
@@ -224,11 +224,11 @@ export default function PortalHero() {
           Mumbai · India
         </div>
         <div
-          className="absolute bottom-8 left-8 md:left-12 font-sora text-[10.5px] uppercase tracking-[0.15em] text-[#6C7378] select-none z-30 flex items-center gap-2 pointer-events-none"
+          className="absolute bottom-8 left-8 md:left-12 font-sora text-[10.5px] uppercase tracking-[0.15em] text-[#858C91] select-none z-30 flex items-center gap-2 pointer-events-none"
           style={{ opacity: pinsOpacity, willChange: "opacity" }}
         >
           <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#E8913C]" />
-          Scroll to unveil portal
+          {reducedMotion ? "Portfolio" : "Scroll to unveil portal"}
         </div>
         <div
           className="absolute bottom-8 right-8 md:right-12 font-sora text-[10.5px] uppercase tracking-[0.15em] text-[#9EA5A8] select-none z-30 pointer-events-none"

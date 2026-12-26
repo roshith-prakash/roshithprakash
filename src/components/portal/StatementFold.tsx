@@ -27,6 +27,14 @@ export default function StatementFold() {
 
     observer.observe(el);
 
+    const prefersReducedMotion = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+
+    if (prefersReducedMotion) {
+      return () => observer.disconnect();
+    }
+
     const onScroll = () => {
       const rect = el.getBoundingClientRect();
       const windowH = window.innerHeight;
@@ -49,7 +57,7 @@ export default function StatementFold() {
   return (
     <section
       ref={sectionRef}
-      className={`min-h-screen relative flex items-center px-6 md:px-16 lg:px-24 py-28 overflow-hidden will-reveal ${
+      className={`relative flex items-center px-6 md:px-16 lg:px-24 py-24 lg:py-32 overflow-hidden will-reveal ${
         revealed ? "revealed" : ""
       }`}
       style={{
@@ -59,7 +67,7 @@ export default function StatementFold() {
     >
       <div className="max-w-5xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
         <div className="lg:col-span-8 space-y-6">
-          <p className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[#6C7378] flex items-center gap-2">
+          <p className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[#858C91] flex items-center gap-2">
             <span className="w-4 h-[1px] bg-[#E8913C]" />
             Philosophy
           </p>
@@ -85,14 +93,14 @@ export default function StatementFold() {
         {/* Floating circular image with subtle scroll drift */}
         <div className="lg:col-span-4 flex justify-center lg:justify-end relative">
           <div
-            className="relative pointer-events-none select-none"
+            className="relative select-none"
             style={{
               transform: `translateY(${driftOffset.y}px) rotate(${driftOffset.rot}deg)`,
               transition: "transform 0.1s ease-out",
               willChange: "transform",
             }}
           >
-            <div className="w-52 h-52 sm:w-64 sm:h-64 rounded-full overflow-hidden border border-[rgba(237,231,220,0.13)] p-1.5 opacity-40 hover:opacity-70 transition-opacity">
+            <div className="w-52 h-52 sm:w-64 sm:h-64 rounded-full overflow-hidden border border-[rgba(237,231,220,0.16)] p-1.5 opacity-60 hover:opacity-100 transition-opacity duration-500">
               <Image
                 src={profileImg}
                 alt="Roshith Prakash"
@@ -110,12 +118,11 @@ export default function StatementFold() {
         style={{
           fontSize: "clamp(90px, 16vw, 200px)",
           color: "transparent",
-          WebkitTextStroke: "1px var(--hair)",
+          WebkitTextStroke: "1px rgba(237, 231, 220, 0.12)",
           position: "absolute",
           right: "2rem",
           bottom: "-1rem",
           lineHeight: 1,
-          opacity: 0.6,
         }}
       >
         01

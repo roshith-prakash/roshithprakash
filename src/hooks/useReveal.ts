@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 
 export function useReveal<T extends HTMLElement = HTMLElement>(
-  threshold = 0.1
+  threshold = 0,
+  rootMargin = "0px 0px -40px 0px"
 ) {
   const ref = useRef<T | null>(null);
   const [revealed, setRevealed] = useState(false);
@@ -26,12 +27,12 @@ export function useReveal<T extends HTMLElement = HTMLElement>(
           }
         });
       },
-      { threshold }
+      { threshold, rootMargin }
     );
 
     observer.observe(el);
     return () => observer.disconnect();
-  }, [threshold]);
+  }, [threshold, rootMargin]);
 
   return { ref, revealed };
 }

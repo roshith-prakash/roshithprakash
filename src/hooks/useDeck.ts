@@ -31,11 +31,15 @@ export function useDeck(totalCards: number) {
       setThrowDirection(direction);
 
       setTimeout(() => {
-        setCurrentIndex((prev) => (prev + 1) % totalCards);
+        setCurrentIndex((prev) =>
+          direction === "left"
+            ? (prev - 1 + totalCards) % totalCards
+            : (prev + 1) % totalCards
+        );
         setDragOffset({ x: 0, y: 0 });
         setIsThrowing(false);
         setThrowDirection(null);
-      }, 380);
+      }, 360);
     },
     [totalCards]
   );

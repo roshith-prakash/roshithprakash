@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { getExternalLinkLabel } from "@/data/projects";
 
 export interface DeckCardProps {
   project: {
@@ -13,6 +14,8 @@ export interface DeckCardProps {
     siteLink?: string;
   };
   index: number;
+  projectNumber: number;
+  total: number;
   isTop: boolean;
   dragOffset: { x: number; y: number };
   isDragging: boolean;
@@ -27,6 +30,8 @@ export interface DeckCardProps {
 export default function DeckCard({
   project,
   index,
+  projectNumber,
+  total,
   isTop,
   dragOffset,
   isDragging,
@@ -63,6 +68,9 @@ export default function DeckCard({
 
   const destination = project.navigateTo || project.siteLink || "#";
   const isExternal = !!project.siteLink && !project.navigateTo;
+  const ctaLabel = isExternal
+    ? getExternalLinkLabel(destination, "short")
+    : "Case Study";
 
   return (
     <div
@@ -70,7 +78,7 @@ export default function DeckCard({
         isTop ? "cursor-grab active:cursor-grabbing" : "pointer-events-none"
       }`}
       style={{
-        backgroundColor: "var(--ground-2)",
+        backgroundColor: "var(--ground)",
         border: "1px solid var(--hair)",
         transform,
         zIndex,
@@ -110,22 +118,38 @@ export default function DeckCard({
             </span>
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#101317] via-transparent to-transparent opacity-80" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0C0E] via-transparent to-transparent opacity-80 pointer-events-none" />
       </div>
 
       {/* Card Body */}
       <div className="p-5 flex flex-col justify-between h-[42%]">
         <div>
           <div className="flex items-center justify-between gap-2">
-            <h3 className="font-syne font-bold text-lg md:text-xl text-[#EDE7DC] truncate">
-              {project.title}
-            </h3>
             {isExternal ? (
               <a
                 href={destination}
                 target="_blank"
                 rel="noreferrer"
-                className="p-1.5 rounded-full hover:bg-[rgba(232,145,60,0.15)] text-[#E8913C] transition-colors"
+                className="font-syne font-bold text-lg md:text-xl text-[#EDE7DC] hover:text-[#E8913C] transition-colors truncate"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {project.title}
+              </a>
+            ) : (
+              <Link
+                href={destination}
+                className="font-syne font-bold text-lg md:text-xl text-[#EDE7DC] hover:text-[#E8913C] transition-colors truncate"
+                onClick={(e) => e.stopPropagation()}
+              >
+                {project.title}
+              </Link>
+            )}
+            {isExternal ? (
+              <a
+                href={destination}
+                target="_blank"
+                rel="noreferrer"
+                className="p-1.5 rounded-full hover:bg-[rgba(232,145,60,0.15)] text-[#E8913C] transition-colors flex-shrink-0"
                 aria-label={`Open ${project.title}`}
                 onClick={(e) => e.stopPropagation()}
               >
@@ -134,7 +158,7 @@ export default function DeckCard({
             ) : (
               <Link
                 href={destination}
-                className="p-1.5 rounded-full hover:bg-[rgba(232,145,60,0.15)] text-[#E8913C] transition-colors"
+                className="p-1.5 rounded-full hover:bg-[rgba(232,145,60,0.15)] text-[#E8913C] transition-colors flex-shrink-0"
                 aria-label={`View ${project.title}`}
                 onClick={(e) => e.stopPropagation()}
               >
@@ -148,8 +172,9 @@ export default function DeckCard({
         </div>
 
         <div className="flex items-center justify-between pt-2 border-t border-[rgba(237,231,220,0.08)]">
-          <span className="font-sora text-[10px] uppercase tracking-[0.14em] text-[#6C7378]">
-            Card {index === 0 ? "Top" : `+${index}`}
+          <span className="font-sora text-[10px] uppercase tracking-[0.14em] text-[#858C91] tabular-nums">
+            {String(projectNumber).padStart(2, "0")} /{" "}
+            {String(total).padStart(2, "0")}
           </span>
           {isExternal ? (
             <a
@@ -159,7 +184,7 @@ export default function DeckCard({
               className="font-sora text-[10.5px] uppercase tracking-[0.12em] text-[#E8913C] flex items-center gap-1 hover:underline"
               onClick={(e) => e.stopPropagation()}
             >
-              Launch Site <ArrowUpRight className="w-3 h-3" />
+              {ctaLabel} <ArrowUpRight className="w-3 h-3" />
             </a>
           ) : (
             <Link
@@ -167,7 +192,7 @@ export default function DeckCard({
               className="font-sora text-[10.5px] uppercase tracking-[0.12em] text-[#E8913C] flex items-center gap-1 hover:underline"
               onClick={(e) => e.stopPropagation()}
             >
-              Case Study <ArrowUpRight className="w-3 h-3" />
+              {ctaLabel} <ArrowUpRight className="w-3 h-3" />
             </Link>
           )}
         </div>

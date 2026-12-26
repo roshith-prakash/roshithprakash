@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Syne, Sora, Inter, DM_Sans } from "next/font/google";
+import { Syne, Sora } from "next/font/google";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { SITE_URL } from "@/data/caseStudies";
 import "./globals.css";
@@ -15,18 +15,6 @@ const sora = Sora({
   subsets: ["latin"],
   weight: ["400", "600"],
   variable: "--font-sora",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin"],
-  variable: "--font-inter",
-  display: "swap",
-});
-
-const dmSans = DM_Sans({
-  subsets: ["latin"],
-  variable: "--font-dm-sans",
   display: "swap",
 });
 
@@ -115,10 +103,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html
-      lang="en"
-      className={`${syne.variable} ${sora.variable} ${inter.variable} ${dmSans.variable}`}
-    >
+    <html lang="en" className={`${syne.variable} ${sora.variable}`}>
       <body
         className="font-sora antialiased selection:bg-[#E8913C] selection:text-[#0A0C0E]"
         style={{

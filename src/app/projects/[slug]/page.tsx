@@ -56,11 +56,19 @@ export async function generateMetadata({
 
 export default async function CaseStudyPage({ params }: PageProps) {
   const { slug } = await params;
-  const study = getCaseStudyBySlug(slug);
+  const currentIndex = caseStudies.findIndex((item) => item.slug === slug);
+  const study = currentIndex >= 0 ? caseStudies[currentIndex] : undefined;
 
   if (!study) {
     notFound();
   }
+
+  const prevStudy =
+    currentIndex > 0 ? caseStudies[currentIndex - 1] : null;
+  const nextStudy =
+    currentIndex < caseStudies.length - 1
+      ? caseStudies[currentIndex + 1]
+      : null;
 
   const projectJsonLd = {
     "@context": "https://schema.org",
@@ -95,6 +103,12 @@ export default async function CaseStudyPage({ params }: PageProps) {
         features={study.features}
         techStack={study.techStack}
         extraSections={study.extraSections}
+        prevProject={
+          prevStudy ? { slug: prevStudy.slug, title: prevStudy.title } : null
+        }
+        nextProject={
+          nextStudy ? { slug: nextStudy.slug, title: nextStudy.title } : null
+        }
       />
     </>
   );

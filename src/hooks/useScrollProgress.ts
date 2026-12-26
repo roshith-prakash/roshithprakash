@@ -21,7 +21,7 @@ export function useScrollProgress(runwayRatio = 1.5) {
       if (!ticking) {
         window.requestAnimationFrame(() => {
           if (motionQuery.matches) {
-            setProgress(1);
+            setProgress(0);
           } else {
             const runway = window.innerHeight * runwayRatio;
             const current = Math.min(1, Math.max(0, window.scrollY / runway));
