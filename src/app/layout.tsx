@@ -103,9 +103,20 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${syne.variable} ${sora.variable}`}>
+    <html
+      lang="en"
+      className={`${syne.variable} ${sora.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `(function(){try{var t=localStorage.getItem('theme');if(t==='light'){document.documentElement.setAttribute('data-theme','light');document.documentElement.classList.remove('dark');var m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content','#F5F1EA');}else{document.documentElement.classList.add('dark');}}catch(e){}})();`,
+          }}
+        />
+      </head>
       <body
-        className="font-sora antialiased selection:bg-[#E8913C] selection:text-[#0A0C0E]"
+        className="font-sora antialiased selection:bg-[var(--amber)] selection:text-[var(--cta-ink)]"
         style={{
           backgroundColor: "var(--ground)",
           color: "var(--ink)",

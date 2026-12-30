@@ -41,16 +41,16 @@ export default function ProjectDeck() {
       <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-16 items-center relative z-10">
         {/* Left Column: Headline, Lede, Buttons */}
         <div className="lg:col-span-5 space-y-6">
-          <p className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[#858C91] flex items-center gap-2">
-            <span className="w-4 h-[1px] bg-[#E8913C]" />
+          <p className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[var(--muted)] flex items-center gap-2">
+            <span className="w-4 h-[1px] bg-[var(--amber)]" />
             Selected Work
           </p>
 
-          <h2 className="font-syne font-bold text-4xl md:text-5xl text-[#EDE7DC] tracking-[-0.02em]">
+          <h2 className="font-syne font-bold text-4xl md:text-5xl text-[var(--ink)] tracking-[-0.02em]">
             Projects<span style={{ color: "var(--amber)" }}>.</span>
           </h2>
 
-          <p className="font-sora text-sm md:text-base text-[#9EA5A8] leading-relaxed">
+          <p className="font-sora text-sm md:text-base text-[var(--ink-2)] leading-relaxed">
             {total} things built in public, from full-stack web apps to ML
             systems. Swipe or use the arrow controls to flip through the deck.
           </p>
@@ -58,7 +58,7 @@ export default function ProjectDeck() {
           <div className="flex flex-wrap gap-4 pt-4">
             <Link
               href="/projects"
-              className="font-sora text-xs uppercase tracking-[0.12em] px-5 py-2.5 rounded-full flex items-center gap-2 transition-colors duration-300 text-[#E8913C] border border-[#E8913C] bg-transparent hover:bg-[rgba(232,145,60,0.12)]"
+              className="font-sora text-xs uppercase tracking-[0.12em] px-5 py-2.5 rounded-full flex items-center gap-2 transition-colors duration-300 text-[var(--amber)] border border-[var(--amber)] bg-transparent hover:bg-[var(--amber-tint)]"
             >
               View All Projects <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
@@ -67,7 +67,7 @@ export default function ProjectDeck() {
               href="https://github.com/roshith-prakash"
               target="_blank"
               rel="noreferrer"
-              className="font-sora text-xs uppercase tracking-[0.12em] px-5 py-2.5 rounded-full flex items-center gap-2 transition-colors duration-300 text-[#EDE7DC] border border-[rgba(237,231,220,0.16)] hover:border-[#E8913C] hover:text-[#E8913C]"
+              className="font-sora text-xs uppercase tracking-[0.12em] px-5 py-2.5 rounded-full flex items-center gap-2 transition-colors duration-300 text-[var(--ink)] border border-[var(--hair-strong)] hover:border-[var(--amber)] hover:text-[var(--amber)]"
             >
               GitHub
             </a>
@@ -78,7 +78,7 @@ export default function ProjectDeck() {
             <button
               type="button"
               onClick={() => throwCard("left")}
-              className="p-2.5 rounded-full border border-[rgba(237,231,220,0.16)] text-[#9EA5A8] hover:text-[#E8913C] hover:border-[#E8913C] transition-colors"
+              className="p-2.5 rounded-full border border-[var(--hair-strong)] text-[var(--ink-2)] hover:text-[var(--amber)] hover:border-[var(--amber)] transition-colors"
               aria-label="Previous Project Card"
             >
               <ArrowLeft className="w-4 h-4" />
@@ -86,12 +86,12 @@ export default function ProjectDeck() {
             <button
               type="button"
               onClick={() => throwCard("right")}
-              className="p-2.5 rounded-full border border-[rgba(237,231,220,0.16)] text-[#9EA5A8] hover:text-[#E8913C] hover:border-[#E8913C] transition-colors"
+              className="p-2.5 rounded-full border border-[var(--hair-strong)] text-[var(--ink-2)] hover:text-[var(--amber)] hover:border-[var(--amber)] transition-colors"
               aria-label="Next Project Card"
             >
               <ArrowRight className="w-4 h-4" />
             </button>
-            <span className="font-sora text-[11px] text-[#858C91] ml-2">
+            <span className="font-sora text-[11px] text-[var(--muted)] ml-2">
               {String(currentIndex + 1).padStart(2, "0")} /{" "}
               {String(total).padStart(2, "0")}
             </span>
@@ -143,19 +143,19 @@ export default function ProjectDeck() {
             <button
               type="button"
               onClick={() => throwCard("left")}
-              className="p-2.5 rounded-full border border-[rgba(237,231,220,0.16)] text-[#9EA5A8] hover:text-[#E8913C] hover:border-[#E8913C] transition-colors"
+              className="p-2.5 rounded-full border border-[var(--hair-strong)] text-[var(--ink-2)] hover:text-[var(--amber)] hover:border-[var(--amber)] transition-colors"
               aria-label="Previous Project Card"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
-            <span className="font-sora text-xs text-[#858C91] tabular-nums">
+            <span className="font-sora text-xs text-[var(--muted)] tabular-nums">
               {String(currentIndex + 1).padStart(2, "0")} /{" "}
               {String(total).padStart(2, "0")}
             </span>
             <button
               type="button"
               onClick={() => throwCard("right")}
-              className="p-2.5 rounded-full border border-[rgba(237,231,220,0.16)] text-[#9EA5A8] hover:text-[#E8913C] hover:border-[#E8913C] transition-colors"
+              className="p-2.5 rounded-full border border-[var(--hair-strong)] text-[var(--ink-2)] hover:text-[var(--amber)] hover:border-[var(--amber)] transition-colors"
               aria-label="Next Project Card"
             >
               <ArrowRight className="w-4 h-4" />
@@ -164,7 +164,7 @@ export default function ProjectDeck() {
 
           {/* Hint line and progress dots */}
           <div className="mt-6 lg:mt-8 flex flex-col items-center gap-2">
-            <p className="font-sora text-[11px] uppercase tracking-[0.14em] text-[#858C91]">
+            <p className="font-sora text-[11px] uppercase tracking-[0.14em] text-[var(--muted)]">
               Drag or use ← → to browse
             </p>
 
@@ -185,7 +185,7 @@ export default function ProjectDeck() {
                       style={{
                         backgroundColor: isCurrent
                           ? "var(--amber)"
-                          : "rgba(237, 231, 220, 0.22)",
+                          : "var(--hair-underline)",
                         transform: isCurrent ? "scale(1.25)" : "scale(1)",
                       }}
                     />
@@ -204,7 +204,7 @@ export default function ProjectDeck() {
         style={{
           fontSize: "clamp(90px, 16vw, 200px)",
           color: "transparent",
-          WebkitTextStroke: "1px rgba(237, 231, 220, 0.12)",
+          WebkitTextStroke: "1px var(--numeral-stroke)",
           position: "absolute",
           right: "2rem",
           bottom: "-1rem",

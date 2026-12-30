@@ -29,22 +29,22 @@ function ExtraSectionBlock({ extra }: { extra: CaseStudyExtraSection }) {
     <section
       id={sectionId}
       ref={ref}
-      className={`py-14 md:py-16 border-b border-[rgba(237,231,220,0.13)] scroll-mt-24 will-reveal ${
+      className={`py-14 md:py-16 border-b border-[var(--hair)] scroll-mt-24 will-reveal ${
         revealed ? "revealed" : ""
       }`}
     >
       <div className="flex items-center gap-2 mb-8">
-        <span className="w-1.5 h-1.5 rounded-full bg-[#42959E]" />
-        <span className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[#858C91]">
+        <span className="w-1.5 h-1.5 rounded-full bg-[var(--teal-text)]" />
+        <span className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[var(--muted)]">
           {extra.title}
         </span>
       </div>
 
-      <div className="divide-y divide-[rgba(237,231,220,0.13)] border-y border-[rgba(237,231,220,0.13)]">
+      <div className="divide-y divide-[var(--hair)] border-y border-[var(--hair)]">
         {extra.items.map((item, idx) => (
           <div key={idx} className="py-3.5 flex items-start gap-4">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#42959E] mt-2 flex-shrink-0" />
-            <span className="font-sora text-sm text-[#EDE7DC] leading-relaxed">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--teal-text)] mt-2 flex-shrink-0" />
+            <span className="font-sora text-sm text-[var(--ink)] leading-relaxed">
               {item}
             </span>
           </div>
@@ -135,7 +135,7 @@ export default function CaseStudyLayout({
 
   return (
     <div
-      className="relative w-full min-h-screen font-sora selection:bg-[#E8913C] selection:text-[#0A0C0E]"
+      className="relative w-full min-h-screen font-sora selection:bg-[var(--amber)] selection:text-[var(--cta-ink)]"
       style={{
         backgroundColor: "var(--ground)",
         color: "var(--ink)",
@@ -146,31 +146,31 @@ export default function CaseStudyLayout({
       {/* Compact Hero Header */}
       <header
         ref={heroReveal.ref}
-        className={`flex flex-col justify-end px-6 md:px-16 lg:px-24 pb-12 md:pb-14 pt-32 md:pt-40 border-b border-[rgba(237,231,220,0.13)] will-reveal ${
+        className={`flex flex-col justify-end px-6 md:px-16 lg:px-24 pb-12 md:pb-14 pt-32 md:pt-40 border-b border-[var(--hair)] will-reveal ${
           heroReveal.revealed ? "revealed" : ""
         }`}
       >
         <div className="max-w-5xl mx-auto w-full space-y-6">
-          <p className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[#858C91] flex items-center gap-2">
-            <span className="w-4 h-[1px] bg-[#E8913C]" />
+          <p className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[var(--muted)] flex items-center gap-2">
+            <span className="w-4 h-[1px] bg-[var(--amber)]" />
             Case Study
           </p>
 
           <h1
-            className="font-syne font-extrabold text-[#EDE7DC] tracking-[-0.03em] leading-[1.05]"
+            className="font-syne font-extrabold text-[var(--ink)] tracking-[-0.03em] leading-[1.05]"
             style={{ fontSize: "clamp(2.4rem, 5.5vw, 4.75rem)" }}
           >
             {title}
             <span style={{ color: "var(--amber)" }}>.</span>
           </h1>
 
-          <p className="font-sora text-base sm:text-xl text-[#9EA5A8] tracking-[-0.01em] max-w-3xl leading-relaxed">
+          <p className="font-sora text-base sm:text-xl text-[var(--ink-2)] tracking-[-0.01em] max-w-3xl leading-relaxed">
             {oneLiner}
           </p>
 
           {/* Metadata Chips */}
           <div className="flex flex-wrap items-center gap-3 pt-2">
-            <div className="px-4 py-1.5 rounded-full border border-[rgba(237,231,220,0.14)] font-sora text-[10.5px] uppercase tracking-[0.14em] text-[#9EA5A8]">
+            <div className="px-4 py-1.5 rounded-full border border-[var(--hair-strong)] font-sora text-[10.5px] uppercase tracking-[0.14em] text-[var(--ink-2)]">
               {techChipText}
             </div>
 
@@ -179,12 +179,12 @@ export default function CaseStudyLayout({
                 href={siteLink}
                 target="_blank"
                 rel="noreferrer"
-                className="px-4 py-1.5 rounded-full border border-[#E8913C] hover:bg-[rgba(232,145,60,0.12)] font-sora text-[10.5px] uppercase tracking-[0.14em] text-[#E8913C] flex items-center gap-1.5 transition-colors"
+                className="px-4 py-1.5 rounded-full border border-[var(--amber)] hover:bg-[var(--amber-tint)] font-sora text-[10.5px] uppercase tracking-[0.14em] text-[var(--amber)] flex items-center gap-1.5 transition-colors"
               >
                 {externalLabel} <ArrowUpRight className="w-3 h-3" />
               </a>
             ) : (
-              <span className="px-4 py-1.5 rounded-full border border-[rgba(237,231,220,0.13)] font-sora text-[10.5px] uppercase tracking-[0.14em] text-[#858C91]">
+              <span className="px-4 py-1.5 rounded-full border border-[var(--hair)] font-sora text-[10.5px] uppercase tracking-[0.14em] text-[var(--muted)]">
                 Offline / Dismantled
               </span>
             )}
@@ -194,23 +194,23 @@ export default function CaseStudyLayout({
 
       {/* Featured Screenshot in Sleek Browser Showcase Frame */}
       <section className="relative w-full max-w-5xl mx-auto px-6 md:px-16 lg:px-24 pt-12 pb-4">
-        <div className="rounded-2xl overflow-hidden border border-[rgba(237,231,220,0.13)] bg-[#101317] shadow-[0_24px_50px_rgba(0,0,0,0.6)]">
+        <div className="rounded-2xl overflow-hidden border border-[var(--hair)] bg-[var(--ground-2)] shadow-[var(--browser-shadow)]">
           {/* Minimal Browser Bezel Bar */}
-          <div className="h-10 px-4 bg-[#14181D] border-b border-[rgba(237,231,220,0.08)] flex items-center justify-between gap-3">
+          <div className="h-10 px-4 bg-[var(--bezel-bg)] border-b border-[var(--hair-soft)] flex items-center justify-between gap-3">
             {/* macOS Window Controls */}
             <div className="flex items-center gap-2 flex-shrink-0">
               <span className="w-3 h-3 rounded-full bg-[#FF5F56] border border-[#E0443E]/60 inline-block shadow-sm" />
               <span className="w-3 h-3 rounded-full bg-[#FFBD2E] border border-[#DEA123]/60 inline-block shadow-sm" />
               <span className="w-3 h-3 rounded-full bg-[#27C93F] border border-[#1AAB29]/60 inline-block shadow-sm" />
             </div>
-            <div className="font-sora text-[11px] tracking-[0.06em] text-[#858C91] truncate max-w-[320px] text-center font-medium">
+            <div className="font-sora text-[11px] tracking-[0.06em] text-[var(--muted)] truncate max-w-[320px] text-center font-medium">
               {browserAddress}
             </div>
             {hasValidImage ? (
               <button
                 type="button"
                 onClick={() => setLightboxOpen(true)}
-                className="p-1.5 rounded-md text-[#858C91] hover:text-[#EDE7DC] transition-colors flex-shrink-0"
+                className="p-1.5 rounded-md text-[var(--muted)] hover:text-[var(--ink)] transition-colors flex-shrink-0"
                 aria-label="Expand screenshot"
               >
                 <Maximize2 className="w-3.5 h-3.5" />
@@ -221,7 +221,7 @@ export default function CaseStudyLayout({
           </div>
 
           {/* Screenshot Container - Full Image Preserved */}
-          <div className="relative w-full bg-[#101317]">
+          <div className="relative w-full bg-[var(--ground-2)]">
             {hasValidImage ? (
               <button
                 type="button"
@@ -243,11 +243,11 @@ export default function CaseStudyLayout({
                 </span>
               </button>
             ) : (
-              <div className="w-full aspect-[1860/920] flex flex-col items-center justify-center gap-3 px-6 text-center bg-[#0D1014]">
-                <span className="font-sora text-[10px] uppercase tracking-[0.2em] text-[#E8913C]">
+              <div className="w-full aspect-[1860/920] flex flex-col items-center justify-center gap-3 px-6 text-center bg-[var(--ground-2)]">
+                <span className="font-sora text-[10px] uppercase tracking-[0.2em] text-[var(--amber)]">
                   Preview Pending
                 </span>
-                <p className="font-syne font-bold text-xl sm:text-2xl text-[#EDE7DC]">
+                <p className="font-syne font-bold text-xl sm:text-2xl text-[var(--ink)]">
                   {title}
                 </p>
               </div>
@@ -268,7 +268,7 @@ export default function CaseStudyLayout({
               <a
                 key={item.id}
                 href={`#${item.id}`}
-                className="px-3.5 py-1.5 rounded-full border border-[rgba(237,231,220,0.12)] text-[#9EA5A8] hover:border-[#E8913C] hover:text-[#E8913C] font-sora text-[10.5px] uppercase tracking-[0.12em] transition-colors"
+                className="px-3.5 py-1.5 rounded-full border border-[var(--hair)] text-[var(--ink-2)] hover:border-[var(--amber)] hover:text-[var(--amber)] font-sora text-[10.5px] uppercase tracking-[0.12em] transition-colors"
               >
                 {item.label}
               </a>
@@ -280,13 +280,13 @@ export default function CaseStudyLayout({
         <section
           id="overview"
           ref={overviewReveal.ref}
-          className={`py-14 md:py-16 border-b border-[rgba(237,231,220,0.13)] scroll-mt-24 will-reveal ${
+          className={`py-14 md:py-16 border-b border-[var(--hair)] scroll-mt-24 will-reveal ${
             overviewReveal.revealed ? "revealed" : ""
           }`}
         >
           <div className="flex items-center gap-2 mb-6">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#E8913C]" />
-            <span className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[#858C91]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--amber)]" />
+            <span className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[var(--muted)]">
               Overview
             </span>
           </div>
@@ -295,15 +295,15 @@ export default function CaseStudyLayout({
             {overviewParagraphs.map((paragraph, index) => (
               <p
                 key={index}
-                className="font-sora text-base sm:text-lg text-[#9EA5A8] leading-relaxed"
+                className="font-sora text-base sm:text-lg text-[var(--ink-2)] leading-relaxed"
               >
                 {paragraph}
               </p>
             ))}
 
             {note && (
-              <div className="pt-4 mt-6 border-t border-[rgba(237,231,220,0.08)]">
-                <p className="font-sora text-xs sm:text-sm text-[#858C91] italic">
+              <div className="pt-4 mt-6 border-t border-[var(--hair-soft)]">
+                <p className="font-sora text-xs sm:text-sm text-[var(--muted)] italic">
                   {note}
                 </p>
               </div>
@@ -315,22 +315,22 @@ export default function CaseStudyLayout({
         <section
           id="features"
           ref={featuresReveal.ref}
-          className={`py-14 md:py-16 border-b border-[rgba(237,231,220,0.13)] scroll-mt-24 will-reveal ${
+          className={`py-14 md:py-16 border-b border-[var(--hair)] scroll-mt-24 will-reveal ${
             featuresReveal.revealed ? "revealed" : ""
           }`}
         >
           <div className="flex items-center gap-2 mb-8">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#E8913C]" />
-            <span className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[#858C91]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--amber)]" />
+            <span className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[var(--muted)]">
               Key Features
             </span>
           </div>
 
-          <div className="divide-y divide-[rgba(237,231,220,0.13)] border-y border-[rgba(237,231,220,0.13)]">
+          <div className="divide-y divide-[var(--hair)] border-y border-[var(--hair)]">
             {features.map((feature, index) => (
               <div key={index} className="py-4 flex items-start gap-4">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#E8913C] mt-2 flex-shrink-0" />
-                <span className="font-sora text-sm sm:text-base text-[#EDE7DC] leading-relaxed">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--amber)] mt-2 flex-shrink-0" />
+                <span className="font-sora text-sm sm:text-base text-[var(--ink)] leading-relaxed">
                   {feature}
                 </span>
               </div>
@@ -342,31 +342,31 @@ export default function CaseStudyLayout({
         <section
           id="stack"
           ref={stackReveal.ref}
-          className={`py-14 md:py-16 border-b border-[rgba(237,231,220,0.13)] scroll-mt-24 will-reveal ${
+          className={`py-14 md:py-16 border-b border-[var(--hair)] scroll-mt-24 will-reveal ${
             stackReveal.revealed ? "revealed" : ""
           }`}
         >
           <div className="flex items-center gap-2 mb-8">
-            <span className="w-1.5 h-1.5 rounded-full bg-[#E8913C]" />
-            <span className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[#858C91]">
+            <span className="w-1.5 h-1.5 rounded-full bg-[var(--amber)]" />
+            <span className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[var(--muted)]">
               Tech Stack
             </span>
           </div>
 
-          <div className="divide-y divide-[rgba(237,231,220,0.13)] border-y border-[rgba(237,231,220,0.13)]">
+          <div className="divide-y divide-[var(--hair)] border-y border-[var(--hair)]">
             {groupedTech.map(([category, items]) => (
               <div
                 key={category}
                 className="py-4 grid grid-cols-1 sm:grid-cols-12 gap-3 sm:gap-4 items-baseline"
               >
-                <div className="sm:col-span-3 font-sora text-[10.5px] uppercase tracking-[0.14em] text-[#858C91]">
+                <div className="sm:col-span-3 font-sora text-[10.5px] uppercase tracking-[0.14em] text-[var(--muted)]">
                   {category}
                 </div>
                 <div className="sm:col-span-9 flex flex-wrap gap-2">
                   {items.map((name) => (
                     <span
                       key={name}
-                      className="px-3.5 py-1.5 rounded-full border border-[rgba(237,231,220,0.13)] bg-[#101317] font-sora text-xs sm:text-sm text-[#EDE7DC]"
+                      className="px-3.5 py-1.5 rounded-full border border-[var(--hair)] bg-[var(--ground-2)] font-sora text-xs sm:text-sm text-[var(--ink)]"
                     >
                       {name}
                     </span>
@@ -390,12 +390,12 @@ export default function CaseStudyLayout({
               {prevProject ? (
                 <Link
                   href={`/projects/${prevProject.slug}`}
-                  className="group p-5 rounded-2xl border border-[rgba(237,231,220,0.13)] hover:border-[#E8913C] bg-[#101317] transition-colors flex flex-col gap-1.5"
+                  className="group p-5 rounded-2xl border border-[var(--hair)] hover:border-[var(--amber)] bg-[var(--ground-2)] transition-colors flex flex-col gap-1.5"
                 >
-                  <span className="font-sora text-[10px] uppercase tracking-[0.14em] text-[#858C91] inline-flex items-center gap-1.5">
+                  <span className="font-sora text-[10px] uppercase tracking-[0.14em] text-[var(--muted)] inline-flex items-center gap-1.5">
                     <ArrowLeft className="w-3 h-3" /> Previous Project
                   </span>
-                  <span className="font-syne font-bold text-lg text-[#EDE7DC] group-hover:text-[#E8913C] transition-colors">
+                  <span className="font-syne font-bold text-lg text-[var(--ink)] group-hover:text-[var(--amber)] transition-colors">
                     {prevProject.title}
                   </span>
                 </Link>
@@ -406,12 +406,12 @@ export default function CaseStudyLayout({
               {nextProject && (
                 <Link
                   href={`/projects/${nextProject.slug}`}
-                  className="group p-5 rounded-2xl border border-[rgba(237,231,220,0.13)] hover:border-[#E8913C] bg-[#101317] transition-colors flex flex-col gap-1.5 sm:items-end sm:text-right"
+                  className="group p-5 rounded-2xl border border-[var(--hair)] hover:border-[var(--amber)] bg-[var(--ground-2)] transition-colors flex flex-col gap-1.5 sm:items-end sm:text-right"
                 >
-                  <span className="font-sora text-[10px] uppercase tracking-[0.14em] text-[#858C91] inline-flex items-center gap-1.5">
+                  <span className="font-sora text-[10px] uppercase tracking-[0.14em] text-[var(--muted)] inline-flex items-center gap-1.5">
                     Next Project <ArrowRight className="w-3 h-3" />
                   </span>
-                  <span className="font-syne font-bold text-lg text-[#EDE7DC] group-hover:text-[#E8913C] transition-colors">
+                  <span className="font-syne font-bold text-lg text-[var(--ink)] group-hover:text-[var(--amber)] transition-colors">
                     {nextProject.title}
                   </span>
                 </Link>
@@ -422,7 +422,7 @@ export default function CaseStudyLayout({
           <div className="flex flex-wrap items-center justify-between gap-4">
             <Link
               href="/projects"
-              className="px-6 py-2.5 rounded-full font-sora text-xs uppercase tracking-[0.13em] border border-[rgba(237,231,220,0.16)] text-[#EDE7DC] hover:border-[#E8913C] hover:text-[#E8913C] transition-colors inline-flex items-center gap-2"
+              className="px-6 py-2.5 rounded-full font-sora text-xs uppercase tracking-[0.13em] border border-[var(--hair-strong)] text-[var(--ink)] hover:border-[var(--amber)] hover:text-[var(--amber)] transition-colors inline-flex items-center gap-2"
             >
               <ArrowLeft className="w-3.5 h-3.5" /> All Projects
             </Link>
@@ -432,7 +432,7 @@ export default function CaseStudyLayout({
                 href={siteLink}
                 target="_blank"
                 rel="noreferrer"
-                className="px-6 py-2.5 rounded-full font-sora text-xs uppercase tracking-[0.13em] border border-[#E8913C] text-[#E8913C] bg-transparent hover:bg-[rgba(232,145,60,0.12)] transition-colors inline-flex items-center gap-2"
+                className="px-6 py-2.5 rounded-full font-sora text-xs uppercase tracking-[0.13em] border border-[var(--amber)] text-[var(--amber)] bg-transparent hover:bg-[var(--amber-tint)] transition-colors inline-flex items-center gap-2"
               >
                 {externalLabel} <ArrowUpRight className="w-3.5 h-3.5" />
               </a>
@@ -453,7 +453,7 @@ export default function CaseStudyLayout({
           <button
             type="button"
             onClick={() => setLightboxOpen(false)}
-            className="absolute top-5 right-5 p-2.5 rounded-full border border-[rgba(237,231,220,0.2)] bg-[#101317] text-[#EDE7DC] hover:border-[#E8913C] hover:text-[#E8913C] transition-colors"
+            className="absolute top-5 right-5 p-2.5 rounded-full border border-[var(--hair-underline)] bg-[var(--ground-2)] text-[var(--ink)] hover:border-[var(--amber)] hover:text-[var(--amber)] transition-colors"
             aria-label="Close screenshot preview"
           >
             <X className="w-5 h-5" />
@@ -469,7 +469,7 @@ export default function CaseStudyLayout({
               width={1860}
               height={920}
               sizes="100vw"
-              className="w-auto h-auto max-w-full max-h-[88vh] rounded-xl border border-[rgba(237,231,220,0.16)] object-contain"
+              className="w-auto h-auto max-w-full max-h-[88vh] rounded-xl border border-[var(--hair-strong)] object-contain"
             />
           </div>
         </div>

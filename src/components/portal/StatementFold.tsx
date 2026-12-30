@@ -67,13 +67,13 @@ export default function StatementFold() {
     >
       <div className="max-w-5xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center relative z-10">
         <div className="lg:col-span-8 space-y-6">
-          <p className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[#858C91] flex items-center gap-2">
-            <span className="w-4 h-[1px] bg-[#E8913C]" />
+          <p className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[var(--muted)] flex items-center gap-2">
+            <span className="w-4 h-[1px] bg-[var(--amber)]" />
             Philosophy
           </p>
 
           <h2
-            className="font-syne font-bold text-[#EDE7DC] leading-[1.25]"
+            className="font-syne font-bold text-[var(--ink)] leading-[1.25]"
             style={{
               fontSize: "clamp(24px, 3.6vw, 52px)",
               maxWidth: "24ch",
@@ -83,7 +83,7 @@ export default function StatementFold() {
             <span style={{ color: "var(--amber)" }}>To live is to learn.</span>
           </h2>
 
-          <p className="font-sora text-sm md:text-base text-[#9EA5A8] max-w-xl leading-relaxed pt-2">
+          <p className="font-sora text-sm md:text-base text-[var(--ink-2)] max-w-xl leading-relaxed pt-2">
             Seeking opportunities where engineering rigor and creative design meet
             to develop resilient, interesting solutions that elevate user
             experiences.
@@ -100,7 +100,7 @@ export default function StatementFold() {
               willChange: "transform",
             }}
           >
-            <div className="w-52 h-52 sm:w-64 sm:h-64 rounded-full overflow-hidden border border-[rgba(237,231,220,0.16)] p-1.5 opacity-60 hover:opacity-100 transition-opacity duration-500">
+            <div className="w-52 h-52 sm:w-64 sm:h-64 rounded-full overflow-hidden border border-[var(--hair-strong)] p-1.5 opacity-60 hover:opacity-100 transition-opacity duration-500">
               <Image
                 src={profileImg}
                 alt="Roshith Prakash"
@@ -118,7 +118,7 @@ export default function StatementFold() {
         style={{
           fontSize: "clamp(90px, 16vw, 200px)",
           color: "transparent",
-          WebkitTextStroke: "1px rgba(237, 231, 220, 0.12)",
+          WebkitTextStroke: "1px var(--numeral-stroke)",
           position: "absolute",
           right: "2rem",
           bottom: "-1rem",

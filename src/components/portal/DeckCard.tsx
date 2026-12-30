@@ -85,8 +85,8 @@ export default function DeckCard({
         opacity,
         boxShadow:
           isTop && isDragging
-            ? "0 28px 60px rgba(0,0,0,0.85)"
-            : "0 18px 45px rgba(0,0,0,0.65)",
+            ? "var(--card-shadow-drag)"
+            : "var(--card-shadow)",
         transition:
           isTop && isDragging
             ? "none"
@@ -99,7 +99,7 @@ export default function DeckCard({
       onPointerCancel={isTop ? onPointerCancel : undefined}
     >
       {/* Project Image */}
-      <div className="relative w-full h-[58%] overflow-hidden bg-[#0A0C0E]">
+      <div className="relative w-full h-[58%] overflow-hidden bg-[var(--ground)]">
         {project.imageSrc && !project.imageSrc.startsWith("TODO") ? (
           <Image
             src={project.imageSrc}
@@ -109,16 +109,16 @@ export default function DeckCard({
             className="object-cover object-top pointer-events-none"
           />
         ) : (
-          <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-6 text-center bg-[#0D1014]">
-            <span className="font-sora text-[10px] uppercase tracking-[0.2em] text-[#E8913C]">
+          <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-6 text-center bg-[var(--ground-2)]">
+            <span className="font-sora text-[10px] uppercase tracking-[0.2em] text-[var(--amber)]">
               Case Study
             </span>
-            <span className="font-syne font-bold text-lg text-[#EDE7DC]">
+            <span className="font-syne font-bold text-lg text-[var(--ink)]">
               {project.title}
             </span>
           </div>
         )}
-        <div className="absolute inset-0 bg-gradient-to-t from-[#0A0C0E] via-transparent to-transparent opacity-80 pointer-events-none" />
+        <div className="absolute inset-0 bg-gradient-to-t from-[var(--ground)] via-transparent to-transparent opacity-80 pointer-events-none" />
       </div>
 
       {/* Card Body */}
@@ -130,7 +130,7 @@ export default function DeckCard({
                 href={destination}
                 target="_blank"
                 rel="noreferrer"
-                className="font-syne font-bold text-lg md:text-xl text-[#EDE7DC] hover:text-[#E8913C] transition-colors truncate"
+                className="font-syne font-bold text-lg md:text-xl text-[var(--ink)] hover:text-[var(--amber)] transition-colors truncate"
                 onClick={(e) => e.stopPropagation()}
               >
                 {project.title}
@@ -138,7 +138,7 @@ export default function DeckCard({
             ) : (
               <Link
                 href={destination}
-                className="font-syne font-bold text-lg md:text-xl text-[#EDE7DC] hover:text-[#E8913C] transition-colors truncate"
+                className="font-syne font-bold text-lg md:text-xl text-[var(--ink)] hover:text-[var(--amber)] transition-colors truncate"
                 onClick={(e) => e.stopPropagation()}
               >
                 {project.title}
@@ -149,7 +149,7 @@ export default function DeckCard({
                 href={destination}
                 target="_blank"
                 rel="noreferrer"
-                className="p-1.5 rounded-full hover:bg-[rgba(232,145,60,0.15)] text-[#E8913C] transition-colors flex-shrink-0"
+                className="p-1.5 rounded-full hover:bg-[var(--amber-tint)] text-[var(--amber)] transition-colors flex-shrink-0"
                 aria-label={`Open ${project.title}`}
                 onClick={(e) => e.stopPropagation()}
               >
@@ -158,7 +158,7 @@ export default function DeckCard({
             ) : (
               <Link
                 href={destination}
-                className="p-1.5 rounded-full hover:bg-[rgba(232,145,60,0.15)] text-[#E8913C] transition-colors flex-shrink-0"
+                className="p-1.5 rounded-full hover:bg-[var(--amber-tint)] text-[var(--amber)] transition-colors flex-shrink-0"
                 aria-label={`View ${project.title}`}
                 onClick={(e) => e.stopPropagation()}
               >
@@ -166,13 +166,13 @@ export default function DeckCard({
               </Link>
             )}
           </div>
-          <p className="font-sora text-xs text-[#9EA5A8] line-clamp-2 mt-2 leading-relaxed">
+          <p className="font-sora text-xs text-[var(--ink-2)] line-clamp-2 mt-2 leading-relaxed">
             {project.description}
           </p>
         </div>
 
-        <div className="flex items-center justify-between pt-2 border-t border-[rgba(237,231,220,0.08)]">
-          <span className="font-sora text-[10px] uppercase tracking-[0.14em] text-[#858C91] tabular-nums">
+        <div className="flex items-center justify-between pt-2 border-t border-[var(--hair-soft)]">
+          <span className="font-sora text-[10px] uppercase tracking-[0.14em] text-[var(--muted)] tabular-nums">
             {String(projectNumber).padStart(2, "0")} /{" "}
             {String(total).padStart(2, "0")}
           </span>
@@ -181,7 +181,7 @@ export default function DeckCard({
               href={destination}
               target="_blank"
               rel="noreferrer"
-              className="font-sora text-[10.5px] uppercase tracking-[0.12em] text-[#E8913C] flex items-center gap-1 hover:underline"
+              className="font-sora text-[10.5px] uppercase tracking-[0.12em] text-[var(--amber)] flex items-center gap-1 hover:underline"
               onClick={(e) => e.stopPropagation()}
             >
               {ctaLabel} <ArrowUpRight className="w-3 h-3" />
@@ -189,7 +189,7 @@ export default function DeckCard({
           ) : (
             <Link
               href={destination}
-              className="font-sora text-[10.5px] uppercase tracking-[0.12em] text-[#E8913C] flex items-center gap-1 hover:underline"
+              className="font-sora text-[10.5px] uppercase tracking-[0.12em] text-[var(--amber)] flex items-center gap-1 hover:underline"
               onClick={(e) => e.stopPropagation()}
             >
               {ctaLabel} <ArrowUpRight className="w-3 h-3" />

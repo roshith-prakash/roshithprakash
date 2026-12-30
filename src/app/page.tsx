@@ -40,7 +40,7 @@ export default function HomePage() {
 
   return (
     <main
-      className="relative w-full min-h-screen text-[#EDE7DC] font-sora selection:bg-[#E8913C] selection:text-[#0A0C0E]"
+      className="relative w-full min-h-screen text-[var(--ink)] font-sora selection:bg-[var(--amber)] selection:text-[var(--cta-ink)]"
       style={{
         backgroundColor: "var(--ground)",
         color: "var(--ink)",

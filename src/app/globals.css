@@ -3,15 +3,71 @@
 @tailwind utilities;
 
 :root {
+  color-scheme: dark;
   --ground: #0A0C0E;
   --ground-2: #101317;
+  --bezel-bg: #14181D;
+  --nav-bg: rgba(10, 12, 14, 0.78);
   --ink: #EDE7DC;
   --ink-2: #9EA5A8;
   --muted: #858C91;
   --amber: #E8913C;
+  --amber-hover: #F09E4E;
+  --amber-tint: rgba(232, 145, 60, 0.12);
+  --amber-border: rgba(232, 145, 60, 0.35);
   --teal: #2E6B72;
   --teal-text: #42959E;
+  --cta-ink: #0A0C0E;
   --hair: rgba(237, 231, 220, 0.13);
+  --hair-soft: rgba(237, 231, 220, 0.08);
+  --hair-strong: rgba(237, 231, 220, 0.16);
+  --hair-underline: rgba(237, 231, 220, 0.22);
+  --sep: rgba(237, 231, 220, 0.28);
+  --numeral-stroke: rgba(237, 231, 220, 0.12);
+  --wordmark-stroke: rgba(237, 231, 220, 0.14);
+  --dot-grid: rgba(237, 231, 220, 0.22);
+  --telemetry-text: rgba(237, 231, 220, 0.42);
+  --hero-wash-amber: rgba(232, 145, 60, 0.12);
+  --hero-wash-teal: rgba(66, 149, 158, 0.14);
+  --card-shadow: 0 18px 45px rgba(0, 0, 0, 0.65);
+  --card-shadow-drag: 0 28px 60px rgba(0, 0, 0, 0.85);
+  --card-shadow-grid: 0 18px 40px rgba(0, 0, 0, 0.45);
+  --browser-shadow: 0 24px 50px rgba(0, 0, 0, 0.6);
+  --race-line-opacity: 1;
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --ground: #F7F3EC;
+  --ground-2: #EDE7DD;
+  --bezel-bg: #E3DCD0;
+  --nav-bg: rgba(247, 243, 236, 0.88);
+  --ink: #0B0D10;
+  --ink-2: #2C3138;
+  --muted: #4A5059;
+  --amber: #C25A0A;
+  --amber-hover: #9E4706;
+  --amber-tint: rgba(194, 90, 10, 0.12);
+  --amber-border: rgba(194, 90, 10, 0.48);
+  --teal: #1B5A62;
+  --teal-text: #134E56;
+  --cta-ink: #FAF7F2;
+  --hair: rgba(11, 13, 16, 0.15);
+  --hair-soft: rgba(11, 13, 16, 0.10);
+  --hair-strong: rgba(11, 13, 16, 0.22);
+  --hair-underline: rgba(11, 13, 16, 0.30);
+  --sep: rgba(11, 13, 16, 0.32);
+  --numeral-stroke: rgba(11, 13, 16, 0.14);
+  --wordmark-stroke: rgba(11, 13, 16, 0.16);
+  --dot-grid: rgba(11, 13, 16, 0.18);
+  --telemetry-text: rgba(11, 13, 16, 0.68);
+  --hero-wash-amber: rgba(194, 90, 10, 0.11);
+  --hero-wash-teal: rgba(19, 78, 86, 0.10);
+  --card-shadow: 0 14px 36px rgba(11, 13, 16, 0.12);
+  --card-shadow-drag: 0 24px 52px rgba(11, 13, 16, 0.20);
+  --card-shadow-grid: 0 12px 32px rgba(11, 13, 16, 0.09);
+  --browser-shadow: 0 20px 44px rgba(11, 13, 16, 0.14);
+  --race-line-opacity: 1;
 }
 
 html {
@@ -20,10 +76,50 @@ html {
   scroll-behavior: smooth;
 }
 
+body {
+  background-color: var(--ground);
+  color: var(--ink);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  body,
+  nav,
+  section,
+  header,
+  footer,
+  article {
+    transition: background-color 0.28s ease, color 0.28s ease, border-color 0.28s ease;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
+}
+
+/* Filled buttons in light mode for stronger visual weight */
+[data-theme="light"] :is(a, button).border-\[var\(--amber\)\] {
+  background-color: var(--amber);
+  color: var(--cta-ink);
+  border-color: var(--amber);
+}
+
+[data-theme="light"] :is(a, button).border-\[var\(--amber\)\]:hover {
+  background-color: var(--amber-hover);
+  border-color: var(--amber-hover);
+  color: var(--cta-ink);
+}
+
+[data-theme="light"] :is(a, button).border-\[var\(--hair-strong\)\] {
+  background-color: var(--ground-2);
+  border-color: transparent;
+}
+
+[data-theme="light"] :is(a, button).border-\[var\(--hair-strong\)\]:hover {
+  background-color: var(--amber);
+  color: var(--cta-ink);
+  border-color: var(--amber);
 }
 
 :focus-visible {

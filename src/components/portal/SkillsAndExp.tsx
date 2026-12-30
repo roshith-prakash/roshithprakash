@@ -95,11 +95,11 @@ export default function SkillsAndExp() {
         {/* Section 1: Grouped Skills Grid */}
         <div>
           <div className="mb-10">
-            <p className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[#858C91] flex items-center gap-2">
-              <span className="w-4 h-[1px] bg-[#E8913C]" />
+            <p className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[var(--muted)] flex items-center gap-2">
+              <span className="w-4 h-[1px] bg-[var(--amber)]" />
               Repository of Tools
             </p>
-            <h2 className="font-syne font-bold text-3xl md:text-4xl text-[#EDE7DC] mt-2">
+            <h2 className="font-syne font-bold text-3xl md:text-4xl text-[var(--ink)] mt-2">
               Stack &amp; Technologies
               <span style={{ color: "var(--amber)" }}>.</span>
             </h2>
@@ -109,9 +109,9 @@ export default function SkillsAndExp() {
             {groupedSkills.map((group) => (
               <div
                 key={group.label}
-                className="p-6 rounded-2xl border border-[rgba(237,231,220,0.13)] bg-[#101317] flex flex-col gap-5"
+                className="p-6 rounded-2xl border border-[var(--hair)] bg-[var(--ground-2)] flex flex-col gap-5"
               >
-                <div className="flex items-center justify-between gap-2 pb-3 border-b border-[rgba(237,231,220,0.09)]">
+                <div className="flex items-center justify-between gap-2 pb-3 border-b border-[var(--hair-soft)]">
                   <div className="flex items-center gap-2.5">
                     <span
                       className="w-1.5 h-1.5 rounded-full flex-shrink-0"
@@ -122,11 +122,11 @@ export default function SkillsAndExp() {
                             : "var(--teal-text)",
                       }}
                     />
-                    <h3 className="font-sora text-[11px] uppercase tracking-[0.14em] text-[#EDE7DC]">
+                    <h3 className="font-sora text-[11px] uppercase tracking-[0.14em] text-[var(--ink)]">
                       {group.label}
                     </h3>
                   </div>
-                  <span className="font-sora text-[10px] tracking-[0.12em] text-[#858C91] tabular-nums">
+                  <span className="font-sora text-[10px] tracking-[0.12em] text-[var(--muted)] tabular-nums">
                     {String(group.items.length).padStart(2, "0")}
                   </span>
                 </div>
@@ -135,7 +135,7 @@ export default function SkillsAndExp() {
                   {group.items.map((item) => (
                     <span
                       key={item.id}
-                      className="px-3.5 py-1.5 rounded-full border border-[rgba(237,231,220,0.12)] bg-[#0A0C0E] font-sora text-xs text-[#EDE7DC]"
+                      className="px-3.5 py-1.5 rounded-full border border-[var(--hair)] bg-[var(--ground)] font-sora text-xs text-[var(--ink)]"
                     >
                       {item.name}
                     </span>
@@ -150,11 +150,11 @@ export default function SkillsAndExp() {
         <div>
           <div className="mb-10 flex flex-col sm:flex-row sm:items-end justify-between gap-4">
             <div>
-              <p className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[#858C91] flex items-center gap-2">
-                <span className="w-4 h-[1px] bg-[#42959E]" />
+              <p className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[var(--muted)] flex items-center gap-2">
+                <span className="w-4 h-[1px] bg-[var(--teal-text)]" />
                 Timeline
               </p>
-              <h2 className="font-syne font-bold text-3xl md:text-4xl text-[#EDE7DC] mt-2">
+              <h2 className="font-syne font-bold text-3xl md:text-4xl text-[var(--ink)] mt-2">
                 Experience &amp; Education
                 <span style={{ color: "var(--teal-text)" }}>.</span>
               </h2>
@@ -162,7 +162,7 @@ export default function SkillsAndExp() {
 
             <Link
               href="/about"
-              className="font-sora text-xs uppercase tracking-[0.13em] text-[#E8913C] hover:underline inline-flex items-center gap-1.5 self-start sm:self-auto"
+              className="font-sora text-xs uppercase tracking-[0.13em] text-[var(--amber)] hover:underline inline-flex items-center gap-1.5 self-start sm:self-auto"
             >
               Full Background <ArrowUpRight className="w-3.5 h-3.5" />
             </Link>
@@ -172,35 +172,35 @@ export default function SkillsAndExp() {
           <div className="hidden sm:block overflow-x-auto">
             <table className="w-full text-left">
               <thead>
-                <tr className="border-b border-[rgba(237,231,220,0.13)]">
-                  <th className="font-sora text-[10.5px] uppercase tracking-[0.14em] text-[#858C91] font-normal pb-4">
+                <tr className="border-b border-[var(--hair)]">
+                  <th className="font-sora text-[10.5px] uppercase tracking-[0.14em] text-[var(--muted)] font-normal pb-4">
                     Role / Degree
                   </th>
-                  <th className="font-sora text-[10.5px] uppercase tracking-[0.14em] text-[#858C91] font-normal pb-4">
+                  <th className="font-sora text-[10.5px] uppercase tracking-[0.14em] text-[var(--muted)] font-normal pb-4">
                     Organization
                   </th>
-                  <th className="font-sora text-[10.5px] uppercase tracking-[0.14em] text-[#858C91] font-normal pb-4 text-right">
+                  <th className="font-sora text-[10.5px] uppercase tracking-[0.14em] text-[var(--muted)] font-normal pb-4 text-right">
                     Period
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[rgba(237,231,220,0.13)]">
+              <tbody className="divide-y divide-[var(--hair)]">
                 {timeline.map((row) => (
                   <tr key={`${row.role}-${row.org}`}>
-                    <td className="py-5 font-syne font-bold text-lg md:text-2xl text-[#EDE7DC]">
+                    <td className="py-5 font-syne font-bold text-lg md:text-2xl text-[var(--ink)]">
                       <span className="inline-flex flex-wrap items-center gap-2.5">
                         {row.role}
                         {row.highlight && (
-                          <span className="font-sora font-normal text-[11px] uppercase tracking-[0.1em] px-2.5 py-0.5 rounded-full border border-[rgba(232,145,60,0.35)] text-[#E8913C] tabular-nums">
+                          <span className="font-sora font-normal text-[11px] uppercase tracking-[0.1em] px-2.5 py-0.5 rounded-full border border-[var(--amber-border)] text-[var(--amber)] tabular-nums">
                             {row.highlight}
                           </span>
                         )}
                       </span>
                     </td>
-                    <td className="py-5 font-sora text-sm text-[#9EA5A8]">
+                    <td className="py-5 font-sora text-sm text-[var(--ink-2)]">
                       {row.org}
                     </td>
-                    <td className="py-5 font-sora text-xs uppercase tracking-[0.12em] text-[#858C91] text-right tabular-nums">
+                    <td className="py-5 font-sora text-xs uppercase tracking-[0.12em] text-[var(--muted)] text-right tabular-nums">
                       {row.period}
                     </td>
                   </tr>
@@ -214,22 +214,22 @@ export default function SkillsAndExp() {
             {timeline.map((row) => (
               <div
                 key={`${row.role}-${row.org}`}
-                className="p-5 rounded-xl border border-[rgba(237,231,220,0.13)] bg-[#101317] space-y-2"
+                className="p-5 rounded-xl border border-[var(--hair)] bg-[var(--ground-2)] space-y-2"
               >
-                <span className="font-sora text-[10px] uppercase tracking-[0.12em] text-[#858C91]">
+                <span className="font-sora text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">
                   {row.period}
                 </span>
                 <div className="flex flex-wrap items-center gap-2">
-                  <h3 className="font-syne font-bold text-xl text-[#EDE7DC]">
+                  <h3 className="font-syne font-bold text-xl text-[var(--ink)]">
                     {row.role}
                   </h3>
                   {row.highlight && (
-                    <span className="font-sora text-[10.5px] uppercase tracking-[0.1em] px-2.5 py-0.5 rounded-full border border-[rgba(232,145,60,0.35)] text-[#E8913C] tabular-nums">
+                    <span className="font-sora text-[10.5px] uppercase tracking-[0.1em] px-2.5 py-0.5 rounded-full border border-[var(--amber-border)] text-[var(--amber)] tabular-nums">
                       {row.highlight}
                     </span>
                   )}
                 </div>
-                <p className="font-sora text-xs text-[#9EA5A8]">{row.org}</p>
+                <p className="font-sora text-xs text-[var(--ink-2)]">{row.org}</p>
               </div>
             ))}
           </div>
@@ -243,7 +243,7 @@ export default function SkillsAndExp() {
         style={{
           fontSize: "clamp(90px, 16vw, 200px)",
           color: "transparent",
-          WebkitTextStroke: "1px rgba(237, 231, 220, 0.12)",
+          WebkitTextStroke: "1px var(--numeral-stroke)",
           position: "absolute",
           right: "2rem",
           bottom: "-1rem",

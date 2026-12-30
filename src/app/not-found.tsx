@@ -10,7 +10,7 @@ export default function NotFound() {
 
   return (
     <div
-      className="relative w-full min-h-screen flex flex-col justify-between font-sora selection:bg-[#E8913C] selection:text-[#0A0C0E]"
+      className="relative w-full min-h-screen flex flex-col justify-between font-sora selection:bg-[var(--amber)] selection:text-[var(--cta-ink)]"
       style={{
         backgroundColor: "var(--ground)",
         color: "var(--ink)",
@@ -40,10 +40,10 @@ export default function NotFound() {
           </div>
 
           <div className="space-y-3 -mt-6 sm:-mt-10">
-            <h1 className="font-syne font-bold text-3xl sm:text-4xl text-[#EDE7DC] tracking-[-0.02em]">
+            <h1 className="font-syne font-bold text-3xl sm:text-4xl text-[var(--ink)] tracking-[-0.02em]">
               Page not found<span style={{ color: "var(--amber)" }}>.</span>
             </h1>
-            <p className="font-sora text-sm sm:text-base text-[#9EA5A8] max-w-md mx-auto leading-relaxed">
+            <p className="font-sora text-sm sm:text-base text-[var(--ink-2)] max-w-md mx-auto leading-relaxed">
               The page you&apos;re looking for doesn&apos;t exist or has been
               moved.
             </p>
@@ -53,13 +53,13 @@ export default function NotFound() {
           <div className="flex flex-wrap items-center justify-center gap-4 pt-6">
             <Link
               href="/"
-              className="px-6 py-2.5 rounded-full font-sora text-xs uppercase tracking-[0.13em] border border-[#E8913C] text-[#E8913C] bg-transparent hover:bg-[rgba(232,145,60,0.12)] transition-colors inline-flex items-center"
+              className="px-6 py-2.5 rounded-full font-sora text-xs uppercase tracking-[0.13em] border border-[var(--amber)] text-[var(--amber)] bg-transparent hover:bg-[var(--amber-tint)] transition-colors inline-flex items-center"
             >
               Go Home
             </Link>
             <Link
               href="/projects"
-              className="px-6 py-2.5 rounded-full font-sora text-xs uppercase tracking-[0.13em] border border-[rgba(237,231,220,0.16)] text-[#EDE7DC] hover:border-[#E8913C] hover:text-[#E8913C] transition-colors inline-flex items-center"
+              className="px-6 py-2.5 rounded-full font-sora text-xs uppercase tracking-[0.13em] border border-[var(--hair-strong)] text-[var(--ink)] hover:border-[var(--amber)] hover:text-[var(--amber)] transition-colors inline-flex items-center"
             >
               View Projects
             </Link>

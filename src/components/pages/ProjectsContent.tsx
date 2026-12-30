@@ -34,7 +34,7 @@ function ProjectCard({
   const isExternalPrimary = !project.navigateTo && !!project.siteLink;
 
   const ImageInner = (
-    <div className="relative w-full aspect-video overflow-hidden bg-[#0A0C0E]">
+    <div className="relative w-full aspect-video overflow-hidden bg-[var(--ground)]">
       {project.imageSrc && !project.imageSrc.startsWith("TODO") ? (
         <Image
           src={project.imageSrc}
@@ -44,29 +44,29 @@ function ProjectCard({
           className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
         />
       ) : (
-        <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-6 text-center bg-[#0D1014]">
-          <span className="font-sora text-[10px] uppercase tracking-[0.2em] text-[#E8913C]">
+        <div className="w-full h-full flex flex-col items-center justify-center gap-2 px-6 text-center bg-[var(--ground-2)]">
+          <span className="font-sora text-[10px] uppercase tracking-[0.2em] text-[var(--amber)]">
             Preview Pending
           </span>
-          <span className="font-syne font-bold text-lg text-[#EDE7DC]">
+          <span className="font-syne font-bold text-lg text-[var(--ink)]">
             {project.title}
           </span>
         </div>
       )}
-      <div className="absolute inset-0 bg-gradient-to-t from-[#101317] via-transparent to-transparent opacity-60 pointer-events-none" />
+      <div className="absolute inset-0 bg-gradient-to-t from-[var(--ground-2)] via-transparent to-transparent opacity-60 pointer-events-none" />
     </div>
   );
 
   return (
     <article
       ref={ref}
-      className={`group rounded-2xl overflow-hidden flex flex-col justify-between border border-[rgba(237,231,220,0.13)] hover:border-[#E8913C] transition-all duration-300 will-reveal ${
+      className={`group rounded-2xl overflow-hidden flex flex-col justify-between border border-[var(--hair)] hover:border-[var(--amber)] transition-all duration-300 will-reveal ${
         revealed ? "revealed" : ""
       }`}
       style={{
         backgroundColor: "var(--ground-2)",
         transitionDelay: `${(index % 2) * 80}ms`,
-        boxShadow: "0 18px 40px rgba(0,0,0,0.45)",
+        boxShadow: "var(--card-shadow-grid)",
       }}
     >
       {/* 16:9 clickable screenshot image */}
@@ -101,14 +101,14 @@ function ProjectCard({
             {project.categories.map((cat) => (
               <span
                 key={cat}
-                className="font-sora text-[10px] uppercase tracking-[0.13em] text-[#858C91]"
+                className="font-sora text-[10px] uppercase tracking-[0.13em] text-[var(--muted)]"
               >
                 {cat}
               </span>
             ))}
           </div>
 
-          <h2 className="font-syne font-bold text-xl sm:text-2xl text-[#EDE7DC] group-hover:text-[#E8913C] transition-colors">
+          <h2 className="font-syne font-bold text-xl sm:text-2xl text-[var(--ink)] group-hover:text-[var(--amber)] transition-colors">
             {primaryHref ? (
               isExternalPrimary ? (
                 <a href={primaryHref} target="_blank" rel="noreferrer">
@@ -121,23 +121,23 @@ function ProjectCard({
               project.title
             )}
           </h2>
-          <p className="font-sora text-sm text-[#9EA5A8] line-clamp-2 leading-relaxed">
+          <p className="font-sora text-sm text-[var(--ink-2)] line-clamp-2 leading-relaxed">
             {project.description}
           </p>
         </div>
 
         {/* Bottom row */}
-        <div className="pt-4 border-t border-[rgba(237,231,220,0.13)] flex items-center justify-between gap-4">
+        <div className="pt-4 border-t border-[var(--hair)] flex items-center justify-between gap-4">
           <div>
             {project.navigateTo ? (
               <Link
                 href={project.navigateTo}
-                className="font-sora text-xs uppercase tracking-[0.13em] text-[#E8913C] flex items-center gap-1.5 hover:underline"
+                className="font-sora text-xs uppercase tracking-[0.13em] text-[var(--amber)] flex items-center gap-1.5 hover:underline"
               >
                 Case Study <ArrowRight className="w-3.5 h-3.5" />
               </Link>
             ) : (
-              <span className="font-sora text-xs uppercase tracking-[0.13em] text-[#858C91]">
+              <span className="font-sora text-xs uppercase tracking-[0.13em] text-[var(--muted)]">
                 CLI Package
               </span>
             )}
@@ -149,7 +149,7 @@ function ProjectCard({
                 href={project.siteLink}
                 target="_blank"
                 rel="noreferrer"
-                className="font-sora text-xs uppercase tracking-[0.13em] text-[#42959E] hover:text-[#4AA3AD] flex items-center gap-1.5 hover:underline transition-colors"
+                className="font-sora text-xs uppercase tracking-[0.13em] text-[var(--teal-text)] hover:text-[var(--teal)] flex items-center gap-1.5 hover:underline transition-colors"
               >
                 {getExternalLinkLabel(project.siteLink, "short")}{" "}
                 <ArrowUpRight className="w-3.5 h-3.5" />
@@ -173,7 +173,7 @@ export default function ProjectsContent() {
 
   return (
     <div
-      className="relative w-full min-h-screen font-sora selection:bg-[#E8913C] selection:text-[#0A0C0E]"
+      className="relative w-full min-h-screen font-sora selection:bg-[var(--amber)] selection:text-[var(--cta-ink)]"
       style={{
         backgroundColor: "var(--ground)",
         color: "var(--ink)",
@@ -184,22 +184,22 @@ export default function ProjectsContent() {
       {/* Compact Hero Header */}
       <header
         ref={heroReveal.ref}
-        className={`flex flex-col justify-end px-6 md:px-16 lg:px-24 pb-12 md:pb-16 pt-32 md:pt-40 border-b border-[rgba(237,231,220,0.13)] will-reveal ${
+        className={`flex flex-col justify-end px-6 md:px-16 lg:px-24 pb-12 md:pb-16 pt-32 md:pt-40 border-b border-[var(--hair)] will-reveal ${
           heroReveal.revealed ? "revealed" : ""
         }`}
       >
         <div className="max-w-5xl mx-auto w-full">
-          <p className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[#858C91] flex items-center gap-2 mb-4">
-            <span className="w-4 h-[1px] bg-[#E8913C]" />
+          <p className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[var(--muted)] flex items-center gap-2 mb-4">
+            <span className="w-4 h-[1px] bg-[var(--amber)]" />
             Work
           </p>
           <h1
-            className="font-syne font-extrabold text-[#EDE7DC] tracking-[-0.03em] leading-[1.05] mb-4"
+            className="font-syne font-extrabold text-[var(--ink)] tracking-[-0.03em] leading-[1.05] mb-4"
             style={{ fontSize: "clamp(2.5rem, 6vw, 5rem)" }}
           >
             Projects<span style={{ color: "var(--amber)" }}>.</span>
           </h1>
-          <p className="font-sora text-base sm:text-xl text-[#9EA5A8] tracking-[-0.01em] max-w-2xl leading-relaxed">
+          <p className="font-sora text-base sm:text-xl text-[var(--ink-2)] tracking-[-0.01em] max-w-2xl leading-relaxed">
             To live is to learn, and to learn is to develop. A curated
             collection of web applications, AI platforms, and full-stack
             systems.
@@ -231,8 +231,8 @@ export default function ProjectsContent() {
                 onClick={() => setActiveCategory(category)}
                 className={`px-4 py-2 rounded-full font-sora text-[11px] uppercase tracking-[0.13em] border transition-colors inline-flex items-center gap-2 ${
                   isActive
-                    ? "border-[#E8913C] text-[#E8913C] bg-[rgba(232,145,60,0.12)]"
-                    : "border-[rgba(237,231,220,0.14)] text-[#9EA5A8] hover:border-[#EDE7DC] hover:text-[#EDE7DC] bg-transparent"
+                    ? "border-[var(--amber)] text-[var(--amber)] bg-[var(--amber-tint)]"
+                    : "border-[var(--hair-strong)] text-[var(--ink-2)] hover:border-[var(--ink)] hover:text-[var(--ink)] bg-transparent"
                 }`}
               >
                 <span>{category}</span>
