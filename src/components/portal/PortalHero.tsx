@@ -1,241 +1,380 @@
 "use client";
 
-import Image from "next/image";
-import { useScrollProgress } from "@/hooks/useScrollProgress";
-import heroBg from "@/assets/hero-bg.jpg";
+import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { ArrowDown, ArrowRight } from "lucide-react";
+
+const RACE_PATH =
+  "M -40 810 C 260 760, 420 560, 660 540 C 890 520, 960 280, 1170 300 C 1340 316, 1360 470, 1540 210";
+
+const ECHO_PATH =
+  "M -40 865 C 290 815, 455 615, 690 595 C 920 575, 995 340, 1195 360 C 1365 376, 1390 530, 1540 270";
+
+function formatMumbaiTime() {
+  try {
+    return new Intl.DateTimeFormat("en-IN", {
+      timeZone: "Asia/Kolkata",
+      hour: "2-digit",
+      minute: "2-digit",
+      hour12: false,
+    }).format(new Date());
+  } catch {
+    return "";
+  }
+}
 
 export default function PortalHero() {
-  const { progress, reducedMotion } = useScrollProgress(1.5);
+  const sectionRef = useRef<HTMLElement>(null);
+  const pathRef = useRef<SVGPathElement>(null);
+  const dotGroupRef = useRef<SVGGElement>(null);
+  const spotlightRef = useRef<HTMLDivElement>(null);
+  const line2Ref = useRef<HTMLSpanElement>(null);
+  const progressTextRef = useRef<SVGTextElement>(null);
+  const crosshairRef = useRef<SVGLineElement>(null);
 
-  // Panel translation: travel outward from 0 to over 55vw
-  const leftPanelX = progress * -55; // vw
-  const rightPanelX = progress * 55; // vw
+  const [mounted, setMounted] = useState(false);
+  const [reducedMotion, setReducedMotion] = useState(false);
+  const [mumbaiTime, setMumbaiTime] = useState<string>("");
 
-  // Image scale settles from 1.08 down to 1
-  const imgScale = 1.08 - 0.08 * progress;
+  // Live Mumbai clock
+  useEffect(() => {
+    setMumbaiTime(formatMumbaiTime());
+    const timer = setInterval(() => {
+      setMumbaiTime(formatMumbaiTime());
+    }, 30_000);
+    return () => clearInterval(timer);
+  }, []);
 
-  // Duotone opacity rises from 0 to 0.22
-  const duotoneOpacity = 0.22 * progress;
+  // Entrance + prefers-reduced-motion check
+  useEffect(() => {
+    const prefersReduced = window.matchMedia(
+      "(prefers-reduced-motion: reduce)"
+    ).matches;
+    if (prefersReduced) {
+      setReducedMotion(true);
+      setMounted(true);
+      return;
+    }
+    const id = requestAnimationFrame(() => setMounted(true));
+    return () => cancelAnimationFrame(id);
+  }, []);
 
-  // Title: grows and travels completely off the page as the portal opens
-  const titleScale = 1 + 0.15 * progress;
-  const titleTracking = -0.02 - 0.015 * progress; // em
-  const travelProgress = Math.min(1.25, progress * 1.6);
-  const titleLeftX = travelProgress * -82; // vw
-  const titleRightX = travelProgress * 82; // vw
+  // Interactive cursor spotlight, apex dot gliding along the exact Bézier path, and subtle scroll drift
+  useEffect(() => {
+    if (reducedMotion) return;
 
-  // Revealed Background Statement
-  const quoteOpacity = Math.min(1, Math.max(0, (progress - 0.32) / 0.22));
-  const quoteScale =
-    0.75 + 0.35 * Math.min(1, Math.max(0, (progress - 0.32) / 0.42));
+    const section = sectionRef.current;
+    const path = pathRef.current;
+    if (!section || !path) return;
 
-  // Corner helper pins fade out as the portal opens
-  const pinsOpacity = Math.max(0, 1 - progress * 2.2);
+    const totalLength = path.getTotalLength();
 
-  // Two glowing accent dots at center parting toward opposite corners
-  const dotAmberX = -40 * progress; // vw
-  const dotAmberY = -35 * progress; // vh
-  const dotTealX = 40 * progress; // vw
-  const dotTealY = 35 * progress; // vh
+    // Target vs smoothed state for buttery 60fps lerp
+    let targetT = 0.68;
+    let currentT = 0.68;
+    let targetX = 72;
+    let targetY = 45;
+    let currentX = 72;
+    let currentY = 45;
+    let scrollOffset = 0;
+    let currentScroll = 0;
+    let rafId = 0;
+    let running = true;
+
+    const onPointerMove = (e: PointerEvent) => {
+      const rect = section.getBoundingClientRect();
+      if (rect.width === 0 || rect.height === 0) return;
+      const nx = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      const ny = Math.max(0, Math.min(1, (e.clientY - rect.top) / rect.height));
+      targetX = nx * 100;
+      targetY = ny * 100;
+      // Keep dot in the graceful visible range of the curve
+      targetT = 0.14 + nx * 0.78;
+    };
+
+    const onPointerLeave = () => {
+      targetT = 0.68;
+      targetX = 72;
+      targetY = 45;
+    };
+
+    const onScroll = () => {
+      const y = window.scrollY;
+      scrollOffset = Math.min(1, y / Math.max(1, window.innerHeight));
+    };
+
+    const tick = () => {
+      if (!running) return;
+      currentT += (targetT - currentT) * 0.065;
+      currentX += (targetX - currentX) * 0.075;
+      currentY += (targetY - currentY) * 0.075;
+      currentScroll += (scrollOffset - currentScroll) * 0.08;
+
+      const pt = path.getPointAtLength(currentT * totalLength);
+
+      if (dotGroupRef.current) {
+        dotGroupRef.current.setAttribute(
+          "transform",
+          `translate(${pt.x.toFixed(2)} ${pt.y.toFixed(2)})`
+        );
+      }
+
+      if (crosshairRef.current) {
+        crosshairRef.current.setAttribute("x1", pt.x.toFixed(2));
+        crosshairRef.current.setAttribute("x2", pt.x.toFixed(2));
+        crosshairRef.current.setAttribute("y1", pt.y.toFixed(2));
+        crosshairRef.current.setAttribute("y2", "900");
+      }
+
+      if (progressTextRef.current) {
+        const pct = Math.round(currentT * 100);
+        const sector = currentT < 0.38 ? "S1" : currentT < 0.7 ? "S2" : "S3";
+        progressTextRef.current.setAttribute("x", (pt.x + 14).toFixed(2));
+        progressTextRef.current.setAttribute("y", (pt.y - 14).toFixed(2));
+        progressTextRef.current.textContent = `${sector} · ${String(pct).padStart(2, "0")}%`;
+      }
+
+      if (spotlightRef.current) {
+        const mask = `radial-gradient(420px circle at ${currentX.toFixed(1)}% ${currentY.toFixed(1)}%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0) 72%)`;
+        spotlightRef.current.style.maskImage = mask;
+        spotlightRef.current.style.webkitMaskImage = mask;
+      }
+
+      if (line2Ref.current) {
+        line2Ref.current.style.transform = `translateX(${(currentScroll * 28).toFixed(2)}px)`;
+      }
+
+      rafId = requestAnimationFrame(tick);
+    };
+
+    section.addEventListener("pointermove", onPointerMove, { passive: true });
+    section.addEventListener("pointerleave", onPointerLeave, { passive: true });
+    window.addEventListener("scroll", onScroll, { passive: true });
+    rafId = requestAnimationFrame(tick);
+
+    return () => {
+      running = false;
+      cancelAnimationFrame(rafId);
+      section.removeEventListener("pointermove", onPointerMove);
+      section.removeEventListener("pointerleave", onPointerLeave);
+      window.removeEventListener("scroll", onScroll);
+    };
+  }, [reducedMotion]);
+
+  const reveal = (delayMs: number): React.CSSProperties =>
+    reducedMotion
+      ? {}
+      : {
+          opacity: mounted ? 1 : 0,
+          transform: mounted ? "translateY(0)" : "translateY(16px)",
+          transition: `opacity 0.75s cubic-bezier(0.16, 1, 0.3, 1) ${delayMs}ms, transform 0.75s cubic-bezier(0.16, 1, 0.3, 1) ${delayMs}ms`,
+        };
 
   return (
     <section
-      id="hero-scroll-root"
-      className="relative w-full"
-      style={{ height: reducedMotion ? "100svh" : "250vh" }}
+      ref={sectionRef}
+      id="hero"
+      className="relative w-full min-h-[100svh] flex flex-col justify-center overflow-hidden pt-[58px]"
+      style={{ backgroundColor: "var(--ground)" }}
     >
+      {/* Ambient obsidian light washes */}
       <div
-        id="hero-stage"
-        className="sticky top-0 w-full h-[100dvh] overflow-hidden"
-        style={{ isolation: "isolate" }}
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          background:
+            "radial-gradient(ellipse 64vw 50vh at 10% 94%, rgba(232,145,60,0.12) 0%, transparent 70%), radial-gradient(ellipse 58vw 46vh at 90% 10%, rgba(66,149,158,0.14) 0%, transparent 70%)",
+        }}
+      />
+
+      {/* Cursor-revealed architectural dot grid */}
+      <div
+        ref={spotlightRef}
+        aria-hidden="true"
+        className="absolute inset-0 pointer-events-none"
+        style={{
+          backgroundImage:
+            "radial-gradient(rgba(237, 231, 220, 0.22) 1px, transparent 1px)",
+          backgroundSize: "34px 34px",
+          maskImage:
+            "radial-gradient(420px circle at 72% 45%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0) 72%)",
+          WebkitMaskImage:
+            "radial-gradient(420px circle at 72% 45%, rgba(0,0,0,0.95) 0%, rgba(0,0,0,0) 72%)",
+        }}
+      />
+
+      {/* Interactive racing line + telemetry apex marker */}
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 1440 900"
+        fill="none"
+        preserveAspectRatio="xMidYMid slice"
+        className="absolute inset-0 w-full h-full pointer-events-none select-none"
       >
-        {/* Layer 1: Full-bleed image with black transparent filter */}
-        <div
-          className="absolute inset-0 w-full h-full"
-          style={{
-            transform: `scale(${imgScale})`,
-            transformOrigin: "center center",
-            willChange: "transform",
-          }}
-        >
-          <Image
-            id="hero-img"
-            src={heroBg}
-            alt="Mumbai Marine Drive at Night"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover object-center"
-          />
-          <div
-            className="absolute inset-0 pointer-events-none"
-            style={{
-              backgroundColor: "rgba(0, 0, 0, 0.32)",
-            }}
-          />
-        </div>
-
-        {/* Layer 2: Duotone wash */}
-        <div
-          id="hero-duotone"
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "linear-gradient(135deg, var(--amber) 0%, var(--teal) 100%)",
-            mixBlendMode: "overlay",
-            opacity: duotoneOpacity,
-            willChange: "opacity",
-          }}
-        />
-
-        {/* Layer 3: Radial veil */}
-        <div
-          id="hero-veil"
-          className="absolute inset-0 pointer-events-none"
-          style={{
-            background:
-              "radial-gradient(ellipse at center, transparent 40%, rgba(10, 12, 14, 0.88) 100%)",
-          }}
-        />
-
-        {/* Layer 3.5: Revealed Background Statement */}
-        <div
-          id="hero-quote-reveal"
-          className="absolute inset-0 flex flex-col items-center justify-center text-center px-6 md:px-12 pointer-events-none select-none z-10"
-          style={{
-            opacity: quoteOpacity,
-            transform: `scale(${quoteScale})`,
-            willChange: "transform, opacity",
-          }}
-        >
-          <div className="max-w-2xl flex flex-col items-center">
-            <h2 className="font-syne font-semibold text-3xl sm:text-5xl md:text-6xl text-[#EDE7DC] leading-[1.14] tracking-[-0.025em] drop-shadow-[0_4px_30px_rgba(0,0,0,0.95)]">
-              Turning coffee &amp; Mumbai midnights into code
-              <span style={{ color: "var(--amber)" }}>.</span>
-            </h2>
-            <p className="font-sora text-xs sm:text-sm text-[#9EA5A8] mt-4 uppercase tracking-[0.2em] flex items-center gap-2 drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
-              <span className="w-1.5 h-1.5 rounded-full bg-[#E8913C]" />
-              Always learning · Constantly building
-            </p>
-          </div>
-        </div>
-
-        {/* Layer 4: Two solid panels (left & right) */}
-        <div
-          id="panel-left"
-          className="absolute top-0 left-0 h-full pointer-events-none"
-          style={{
-            width: "55%",
-            backgroundColor: "var(--ground)",
-            transform: `translateX(${leftPanelX}vw)`,
-            willChange: "transform",
-            borderRight: "1px solid var(--hair)",
-          }}
-        />
-        <div
-          id="panel-right"
-          className="absolute top-0 right-0 h-full pointer-events-none"
-          style={{
-            width: "55%",
-            backgroundColor: "var(--ground)",
-            transform: `translateX(${rightPanelX}vw)`,
-            willChange: "transform",
-            borderLeft: "1px solid var(--hair)",
-          }}
-        />
-
-        {/* Layer 5: Two accent dots traveling toward opposite corners */}
-        <div
-          id="dot-amber"
-          className="absolute rounded-full pointer-events-none"
-          style={{
-            top: "50%",
-            left: "50%",
-            width: "6px",
-            height: "6px",
-            backgroundColor: "var(--amber)",
-            boxShadow: "0 0 10px 2px var(--amber)",
-            transform: `translate(calc(-50% + ${dotAmberX}vw), calc(-50% + ${dotAmberY}vh))`,
-            willChange: "transform",
-            opacity: progress > 0.01 ? 1 : 0.8,
-          }}
-        />
-        <div
-          id="dot-teal"
-          className="absolute rounded-full pointer-events-none"
-          style={{
-            top: "50%",
-            left: "50%",
-            width: "6px",
-            height: "6px",
-            backgroundColor: "var(--teal)",
-            boxShadow: "0 0 10px 2px var(--teal)",
-            transform: `translate(calc(-50% + ${dotTealX}vw), calc(-50% + ${dotTealY}vh))`,
-            willChange: "transform",
-            opacity: progress > 0.01 ? 1 : 0.8,
-          }}
-        />
-
-        {/* Layer 6: Wordmark on top split into two lines traveling completely off-page */}
-        <div className="absolute inset-0 flex items-center justify-center pointer-events-none select-none z-20">
-          <h1
-            id="hero-title"
-            className="font-syne font-semibold text-[clamp(3.2rem,9.5vw,8.5rem)] text-[#EDE7DC] flex flex-col items-center text-center leading-[0.9]"
-            style={{
-              transform: `scale(${titleScale})`,
-              letterSpacing: `${titleTracking}em`,
-              willChange: "transform, letter-spacing",
-            }}
+        <defs>
+          <linearGradient
+            id="heroRaceLine"
+            x1="120"
+            y1="820"
+            x2="1460"
+            y2="210"
+            gradientUnits="userSpaceOnUse"
           >
-            <span
-              id="title-left"
-              className="inline-block"
-              style={{
-                transform: `translateX(${titleLeftX}vw)`,
-                willChange: "transform",
-              }}
-            >
-              Roshith
+            <stop offset="0%" stopColor="#E8913C" stopOpacity="0" />
+            <stop offset="28%" stopColor="#E8913C" stopOpacity="0.4" />
+            <stop offset="68%" stopColor="#42959E" stopOpacity="0.5" />
+            <stop offset="100%" stopColor="#42959E" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient
+            id="heroRaceEcho"
+            x1="120"
+            y1="860"
+            x2="1460"
+            y2="280"
+            gradientUnits="userSpaceOnUse"
+          >
+            <stop offset="0%" stopColor="#EDE7DC" stopOpacity="0" />
+            <stop offset="48%" stopColor="#EDE7DC" stopOpacity="0.1" />
+            <stop offset="100%" stopColor="#EDE7DC" stopOpacity="0" />
+          </linearGradient>
+          <linearGradient
+            id="heroCrosshair"
+            x1="0"
+            y1="0"
+            x2="0"
+            y2="1"
+          >
+            <stop offset="0%" stopColor="#E8913C" stopOpacity="0.28" />
+            <stop offset="100%" stopColor="#E8913C" stopOpacity="0" />
+          </linearGradient>
+        </defs>
+
+        {/* Faint outer contour */}
+        <path
+          d={ECHO_PATH}
+          stroke="url(#heroRaceEcho)"
+          strokeWidth="1.2"
+        />
+
+        {/* Primary interactive racing line */}
+        <path
+          ref={pathRef}
+          d={RACE_PATH}
+          stroke="url(#heroRaceLine)"
+          strokeWidth="1.8"
+        />
+
+        {/* Subtle vertical drop line tracking the apex marker */}
+        <line
+          ref={crosshairRef}
+          x1="1118"
+          y1="306"
+          x2="1118"
+          y2="900"
+          stroke="url(#heroCrosshair)"
+          strokeWidth="1"
+          strokeDasharray="3 5"
+        />
+
+        {/* Sector telemetry label gliding beside the dot */}
+        <text
+          ref={progressTextRef}
+          x="1132"
+          y="292"
+          fill="rgba(237, 231, 220, 0.42)"
+          fontSize="10"
+          letterSpacing="2"
+          fontFamily="ui-monospace, SFMono-Regular, Menlo, monospace"
+        >
+          S2 · 68%
+        </text>
+
+        {/* Glowing apex marker */}
+        <g ref={dotGroupRef} transform="translate(1118 306)">
+          <circle r="18" fill="#E8913C" fillOpacity="0.09" />
+          <circle r="9" fill="#E8913C" fillOpacity="0.2" />
+          <circle r="3.8" fill="#E8913C" />
+        </g>
+      </svg>
+
+      {/* Main editorial content */}
+      <div className="relative z-10 w-full max-w-5xl mx-auto px-6 md:px-16 lg:px-24 py-20">
+        <div
+          className="flex flex-wrap items-center gap-x-3 gap-y-2 font-sora text-[10.5px] uppercase tracking-[0.18em] text-[#9EA5A8] mb-7"
+          style={reveal(60)}
+        >
+          <span className="w-6 h-[1px] bg-[#E8913C]" />
+          <span>Full Stack Developer</span>
+          <span className="text-[rgba(237,231,220,0.28)]">·</span>
+          <span className="inline-flex items-center gap-2 tabular-nums">
+            <span className="relative flex h-1.5 w-1.5">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#E8913C] opacity-60" />
+              <span className="relative inline-flex rounded-full h-1.5 w-1.5 bg-[#E8913C]" />
             </span>
-            <span
-              id="title-right"
-              className="inline-block"
-              style={{
-                transform: `translateX(${titleRightX}vw)`,
-                willChange: "transform",
-              }}
-            >
-              Prakash
-            </span>
-          </h1>
+            Mumbai{mumbaiTime ? ` · ${mumbaiTime} IST` : ""}
+          </span>
         </div>
 
-        {/* Corner Metadata Pins */}
-        <div
-          className="absolute top-20 left-8 md:left-12 font-sora text-[10.5px] uppercase tracking-[0.15em] text-[#9EA5A8] select-none z-30 pointer-events-none"
-          style={{ opacity: pinsOpacity, willChange: "opacity" }}
+        <h1
+          className="font-syne font-extrabold text-[#EDE7DC] tracking-[-0.038em] leading-[0.94] select-none"
+          style={{
+            fontSize: "clamp(3.3rem, 8.8vw, 7.2rem)",
+            ...reveal(140),
+          }}
         >
-          Full Stack Developer
-        </div>
-        <div
-          className="absolute top-20 right-8 md:right-12 font-sora text-[10.5px] uppercase tracking-[0.15em] text-[#9EA5A8] select-none z-30 pointer-events-none"
-          style={{ opacity: pinsOpacity, willChange: "opacity" }}
+          <span className="block">Roshith</span>
+          <span
+            ref={line2Ref}
+            className="block will-change-transform"
+          >
+            Prakash
+            <span
+              className="inline-block transition-transform duration-300 hover:scale-125"
+              style={{ color: "var(--amber)" }}
+            >
+              .
+            </span>
+          </span>
+        </h1>
+
+        <p
+          className="font-sora text-base sm:text-lg text-[#9EA5A8] max-w-md leading-relaxed mt-7"
+          style={reveal(230)}
         >
-          Mumbai · India
-        </div>
+          Turning coffee &amp; Mumbai midnights into clean, usable web products.
+        </p>
+
         <div
-          className="absolute bottom-8 left-8 md:left-12 font-sora text-[10.5px] uppercase tracking-[0.15em] text-[#858C91] select-none z-30 flex items-center gap-2 pointer-events-none"
-          style={{ opacity: pinsOpacity, willChange: "opacity" }}
+          className="flex flex-wrap items-center gap-6 mt-10"
+          style={reveal(310)}
         >
-          <span className="inline-block w-1.5 h-1.5 rounded-full bg-[#E8913C]" />
-          {reducedMotion ? "Portfolio" : "Scroll to unveil portal"}
+          <Link
+            href="/projects"
+            className="group inline-flex items-center gap-2 font-sora text-xs uppercase tracking-[0.14em] px-6 py-3 rounded-full bg-[#E8913C] text-[#0A0C0E] font-semibold hover:bg-[#f09e4e] transition-all"
+          >
+            View Projects
+            <ArrowRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
+          </Link>
+
+          <Link
+            href="/about"
+            className="inline-flex items-center gap-2 font-sora text-xs uppercase tracking-[0.14em] text-[#EDE7DC] hover:text-[#E8913C] transition-colors border-b border-[rgba(237,231,220,0.22)] hover:border-[#E8913C] pb-1"
+          >
+            About Me
+          </Link>
         </div>
-        <div
-          className="absolute bottom-8 right-8 md:right-12 font-sora text-[10.5px] uppercase tracking-[0.15em] text-[#9EA5A8] select-none z-30 pointer-events-none"
-          style={{ opacity: pinsOpacity, willChange: "opacity" }}
-        >
-          MERN Stack
-        </div>
+      </div>
+
+      {/* Quiet bottom scroll cue */}
+      <div
+        aria-hidden="true"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-2 text-[#858C91] select-none pointer-events-none"
+        style={reveal(420)}
+      >
+        <span className="font-sora text-[9.5px] uppercase tracking-[0.22em]">
+          Scroll
+        </span>
+        <ArrowDown className="w-3.5 h-3.5 opacity-70" />
       </div>
     </section>
   );

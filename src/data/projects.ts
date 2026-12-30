@@ -80,7 +80,7 @@ export const projects: ProjectItem[] = [
     description:
       "GridBox F1: Your go-to hub for all Formula 1 stats, standings, and race insights, bringing the thrill of F1 right to your screen.",
     imageSrc:
-      "https://res.cloudinary.com/dvwdsxirc/image/upload/v1746777404/Screenshot_2025-05-09_132500_wp4c1u.png",
+      "https://res.cloudinary.com/dvwdsxirc/image/upload/v1798529906/Screenshot_2026-12-29_130652_ars9rf.png",
     navigateTo: "/projects/gridbox",
     siteLink: "https://gridbox-f1.vercel.app/",
     categories: ["F1", "Full Stack"],
@@ -90,7 +90,7 @@ export const projects: ProjectItem[] = [
     description:
       "Re-use-it! is a web library containing Reusable and Customizable React components created with Tailwind CSS.",
     imageSrc:
-      "https://res.cloudinary.com/do8rpl9l4/image/upload/v1738659332/Screenshot_2025-02-04_142440_ci5q29.png",
+      "https://res.cloudinary.com/dvwdsxirc/image/upload/v1798475959/Screenshot_2026-12-28_220748_jqebap.png",
     navigateTo: "/projects/re-use-it",
     siteLink: "https://re-use-it.vercel.app/",
     categories: ["Tools"],

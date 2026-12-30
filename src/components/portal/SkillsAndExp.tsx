@@ -57,16 +57,16 @@ function groupSkills(items: Skill[]) {
 
 const timeline = [
   {
-    role: "MERN Developer",
-    highlight: null,
-    org: "WhatCode",
-    period: "Oct 2023 – Mar 2024",
-  },
-  {
     role: "MCA",
     highlight: "CGPA 9.67",
     org: "NMIMS MPSTME",
     period: "2025 – 2027",
+  },
+  {
+    role: "MERN Developer",
+    highlight: null,
+    org: "WhatCode",
+    period: "Oct 2023 – Mar 2024",
   },
   {
     role: "BSc. (I.T.)",
