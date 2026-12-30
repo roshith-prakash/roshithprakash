@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowLeft, ArrowRight, ArrowUpRight, Maximize2, X } from "lucide-react";
@@ -54,6 +54,11 @@ function ExtraSectionBlock({ extra }: { extra: CaseStudyExtraSection }) {
   );
 }
 
+function getDrivePreviewUrl(url: string): string | null {
+  const match = url.match(/drive\.google\.com\/file\/d\/([^/]+)/);
+  return match ? `https://drive.google.com/file/d/${match[1]}/preview` : null;
+}
+
 export default function CaseStudyLayout({
   title,
   oneLiner,
@@ -61,6 +66,8 @@ export default function CaseStudyLayout({
   siteLink,
   imageSrc,
   imageAlt,
+  videoUrl,
+  videoPlaybackRate = 1,
   overview,
   note,
   features,
@@ -71,9 +78,19 @@ export default function CaseStudyLayout({
 }: CaseStudyProps) {
   const heroReveal = useReveal();
   const overviewReveal = useReveal();
+  const videoReveal = useReveal();
   const featuresReveal = useReveal();
   const stackReveal = useReveal();
+  const videoRef = useRef<HTMLVideoElement>(null);
   const [lightboxOpen, setLightboxOpen] = useState(false);
+
+  const drivePreviewUrl = videoUrl ? getDrivePreviewUrl(videoUrl) : null;
+
+  useEffect(() => {
+    if (videoRef.current && videoPlaybackRate) {
+      videoRef.current.playbackRate = videoPlaybackRate;
+    }
+  }, [videoUrl, videoPlaybackRate]);
 
   const hasValidImage = Boolean(imageSrc && !imageSrc.startsWith("TODO"));
   const overviewParagraphs = Array.isArray(overview) ? overview : [overview];
@@ -90,11 +107,14 @@ export default function CaseStudyLayout({
   }, [techStack]);
 
   const tocItems = useMemo(() => {
-    const base = [
-      { id: "overview", label: "Overview" },
+    const base = [{ id: "overview", label: "Overview" }];
+    if (videoUrl) {
+      base.push({ id: "demo", label: "Demo" });
+    }
+    base.push(
       { id: "features", label: "Key Features" },
-      { id: "stack", label: "Tech Stack" },
-    ];
+      { id: "stack", label: "Tech Stack" }
+    );
     if (extraSections && extraSections.length > 0) {
       for (const sec of extraSections) {
         base.push({
@@ -104,7 +124,7 @@ export default function CaseStudyLayout({
       }
     }
     return base;
-  }, [extraSections]);
+  }, [extraSections, videoUrl]);
 
   useEffect(() => {
     if (!lightboxOpen) return;
@@ -310,6 +330,58 @@ export default function CaseStudyLayout({
             )}
           </div>
         </section>
+
+        {/* Optional Demo Video Section */}
+        {videoUrl && (
+          <section
+            id="demo"
+            ref={videoReveal.ref}
+            className={`py-14 md:py-16 border-b border-[var(--hair)] scroll-mt-24 will-reveal ${
+              videoReveal.revealed ? "revealed" : ""
+            }`}
+          >
+            <div className="flex items-center justify-between gap-4 mb-6">
+              <div className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--amber)]" />
+                <span className="font-sora text-[10.5px] uppercase tracking-[0.15em] text-[var(--muted)]">
+                  Demo Video
+                </span>
+              </div>
+              {videoPlaybackRate !== 1 && (
+                <span className="font-sora text-[10px] uppercase tracking-[0.13em] text-[var(--muted)]">
+                  {drivePreviewUrl
+                    ? `Recommended speed: ${videoPlaybackRate}×`
+                    : `${videoPlaybackRate}× speed`}
+                </span>
+              )}
+            </div>
+
+            <div className="rounded-2xl overflow-hidden border border-[var(--hair)] bg-[var(--ground-2)] shadow-[var(--browser-shadow)]">
+              <div className="relative w-full aspect-video bg-[var(--ground-2)]">
+                {drivePreviewUrl ? (
+                  <iframe
+                    src={drivePreviewUrl}
+                    title={`${title} demo video`}
+                    allow="autoplay; fullscreen"
+                    allowFullScreen
+                    className="w-full h-full border-0"
+                  />
+                ) : (
+                  <video
+                    ref={videoRef}
+                    src={videoUrl}
+                    controls
+                    playsInline
+                    onLoadedMetadata={(e) => {
+                      e.currentTarget.playbackRate = videoPlaybackRate;
+                    }}
+                    className="w-full h-full object-contain"
+                  />
+                )}
+              </div>
+            </div>
+          </section>
+        )}
 
         {/* Section 2: Key Features */}
         <section

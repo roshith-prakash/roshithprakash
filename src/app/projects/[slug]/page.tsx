@@ -98,6 +98,8 @@ export default async function CaseStudyPage({ params }: PageProps) {
         siteLink={study.siteLink}
         imageSrc={study.imageSrc}
         imageAlt={study.imageAlt}
+        videoUrl={study.videoUrl}
+        videoPlaybackRate={study.videoPlaybackRate}
         overview={study.overview}
         note={study.note}
         features={study.features}

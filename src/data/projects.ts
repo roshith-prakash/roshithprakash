@@ -42,7 +42,7 @@ export const projects: ProjectItem[] = [
       "An autonomous real-time RL strategy engine that outperformed Red Bull Racing's actual pit wall by +108 seconds and 4 net victories across the 2025 F1 season.",
     imageSrc: "https://res.cloudinary.com/dvwdsxirc/image/upload/v1795857919/Screenshot_2026-11-28_145442_yhv7pe.png",
     navigateTo: "/projects/f1-sis",
-    siteLink: "https://github.com/roshith-prakash/F1-SIS-Capstone-Project",
+    siteLink: "https://f1-sis.vercel.app/",
     categories: ["AI / ML", "F1"],
   },
   {
@@ -54,26 +54,6 @@ export const projects: ProjectItem[] = [
     navigateTo: "/projects/gridmanager",
     siteLink: "https://grid-manager.vercel.app/",
     categories: ["Full Stack", "F1"],
-  },
-  {
-    title: "The Thought Journal",
-    description:
-      "The Thought Journal is a free-to-use blogging website for sharing thoughts & interests.",
-    imageSrc:
-      "https://res.cloudinary.com/do8rpl9l4/image/upload/v1718722273/thoughtjournal_llrbq9.png",
-    navigateTo: "/projects/thoughtjournal",
-    siteLink: "https://thethoughtjournal.vercel.app/",
-    categories: ["Full Stack"],
-  },
-  {
-    title: "Quizzer AI",
-    description:
-      "Quizzer AI is an interactive quiz platform where users can quiz themselves on any topic with AI-generated questions.",
-    imageSrc:
-      "https://res.cloudinary.com/dvwdsxirc/image/upload/v1746777494/Screenshot_2025-05-09_132802_njmtrk.png",
-    navigateTo: "/projects/quizzer",
-    siteLink: "https://quizzer-ai.vercel.app/",
-    categories: ["AI / ML", "Full Stack"],
   },
   {
     title: "GridBox F1",
@@ -103,6 +83,26 @@ export const projects: ProjectItem[] = [
       "https://res.cloudinary.com/do8rpl9l4/image/upload/v1739191832/cli_vkltcw.png",
     siteLink: "https://www.npmjs.com/package/reuseit",
     categories: ["Tools"],
+  },
+  {
+    title: "The Thought Journal",
+    description:
+      "The Thought Journal is a free-to-use blogging website for sharing thoughts & interests.",
+    imageSrc:
+      "https://res.cloudinary.com/do8rpl9l4/image/upload/v1718722273/thoughtjournal_llrbq9.png",
+    navigateTo: "/projects/thoughtjournal",
+    siteLink: "https://thethoughtjournal.vercel.app/",
+    categories: ["Full Stack"],
+  },
+  {
+    title: "Quizzer AI",
+    description:
+      "Quizzer AI is an interactive quiz platform where users can quiz themselves on any topic with AI-generated questions.",
+    imageSrc:
+      "https://res.cloudinary.com/dvwdsxirc/image/upload/v1746777494/Screenshot_2025-05-09_132802_njmtrk.png",
+    navigateTo: "/projects/quizzer",
+    siteLink: "https://quizzer-ai.vercel.app/",
+    categories: ["AI / ML", "Full Stack"],
   },
   {
     title: "SmartSlide AI",

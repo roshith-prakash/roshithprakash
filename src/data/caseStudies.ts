@@ -19,6 +19,8 @@ export interface CaseStudyData {
   siteLink?: string;
   imageSrc: string;
   imageAlt: string;
+  videoUrl?: string;
+  videoPlaybackRate?: number;
   overview: string | string[];
   note?: string;
   features: string[];
@@ -33,9 +35,12 @@ export const caseStudies: CaseStudyData[] = [
     oneLiner:
       "An autonomous real-time RL based Formula 1 strategy engine that outperformed Red Bull Racing's actual pit wall by +108 seconds and 4 net victories across the entire 2025 F1 season.",
     techChipText: "Python · PyTorch · XGBoost · Next.js",
-    siteLink: "https://github.com/roshith-prakash/F1-SIS-Capstone-Project",
+    siteLink: "https://f1-sis.vercel.app/",
     imageSrc: "https://res.cloudinary.com/dvwdsxirc/image/upload/v1795857919/Screenshot_2026-11-28_145442_yhv7pe.png",
     imageAlt: "F1-SIS real-time pit wall strategy dashboard",
+    videoUrl:
+      "https://drive.google.com/file/d/1hFlwNwzzSchIqDEAmEPLMoiQlKCFwyae/view?usp=drivesdk",
+    videoPlaybackRate: 2,
     overview: [
       "F1-SIS is a full-stack autonomous race strategy platform that processes Formula 1 telemetry lap-by-lap under strict zero-future-leakage constraints. Rather than producing retrospective analytics, it functions as a live AI race engineer: ingesting sector timings, tyre states, and multi-car gap data, then issuing immediate pit-wall commands (STAY_OUT or BOX THIS LAP FOR <COMPOUND>) backed by 150 Monte Carlo stochastic rollouts and a trained Dueling Double-DQN policy.",
       "Validated across all 19 finished dry Grands Prix of the 2025 FIA Formula 1 World Championship for Max Verstappen — achieving a cumulative net strategic advantage of +108.79 seconds, 12 race wins versus Red Bull's actual 8, and 100% neural decision execution across 1,145 lap decisions with zero heuristic fallbacks.",
