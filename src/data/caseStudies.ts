@@ -39,7 +39,7 @@ export const caseStudies: CaseStudyData[] = [
     imageSrc: "https://res.cloudinary.com/dvwdsxirc/image/upload/v1795857919/Screenshot_2026-11-28_145442_yhv7pe.png",
     imageAlt: "F1-SIS real-time pit wall strategy dashboard",
     videoUrl:
-      "https://drive.google.com/file/d/1hFlwNwzzSchIqDEAmEPLMoiQlKCFwyae/view?usp=drivesdk",
+      "https://res.cloudinary.com/dvwdsxirc/video/upload/v1798650540/Simulating_Full_race_t8ybhe.mp4",
     videoPlaybackRate: 2,
     overview: [
       "F1-SIS is a full-stack autonomous race strategy platform that processes Formula 1 telemetry lap-by-lap under strict zero-future-leakage constraints. Rather than producing retrospective analytics, it functions as a live AI race engineer: ingesting sector timings, tyre states, and multi-car gap data, then issuing immediate pit-wall commands (STAY_OUT or BOX THIS LAP FOR <COMPOUND>) backed by 150 Monte Carlo stochastic rollouts and a trained Dueling Double-DQN policy.",
